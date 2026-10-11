@@ -1,1 +1,406 @@
-{}
+{
+  "date": "2026-10-08",
+  "seed": 42,
+  "noisy": false,
+  "site": {
+    "cameras": {
+      "cam1": "entrance",
+      "cam2": "parking",
+      "cam3": "lobby",
+      "cam4": "restricted"
+    },
+    "office_hours": "08:00-17:00",
+    "restricted_zones": [
+      "restricted"
+    ]
+  },
+  "stats": {
+    "events_total": 365,
+    "by_type": {
+      "abandoned_object": 1,
+      "crowd": 1,
+      "fall": 1,
+      "fight": 1,
+      "illegal_parking": 1,
+      "loitering": 2,
+      "person_enter": 174,
+      "person_exit": 150,
+      "vehicle_parked": 31,
+      "zone_intrusion": 3
+    },
+    "by_zone": {
+      "entrance": 326,
+      "lobby": 2,
+      "parking": 34,
+      "restricted": 3
+    },
+    "by_camera": {
+      "cam1": 326,
+      "cam2": 34,
+      "cam3": 2,
+      "cam4": 3
+    },
+    "people_entered_total": 174,
+    "people_entered_after_17": 3,
+    "people_entered_outside_office_hours": 15,
+    "zone_intrusions": 3
+  },
+  "incidents": [
+    {
+      "key": "crowd",
+      "description": "Crowd at the entrance 08:30-08:40",
+      "suspicious": false,
+      "note": "normal morning rush, congestion",
+      "type": "crowd",
+      "zone": "entrance",
+      "start": "08:30",
+      "event_ids": [
+        "evt_000046"
+      ]
+    },
+    {
+      "key": "fall",
+      "description": "Person falls in the lobby at 09:42",
+      "suspicious": false,
+      "note": "needs assistance, not a threat",
+      "type": "fall",
+      "zone": "lobby",
+      "start": "09:42",
+      "event_ids": [
+        "evt_000104"
+      ]
+    },
+    {
+      "key": "loiter_parking",
+      "description": "Suspicious loitering in the parking lot at 10:40",
+      "suspicious": true,
+      "note": "",
+      "type": "loitering",
+      "zone": "parking",
+      "start": "10:40",
+      "event_ids": [
+        "evt_000128"
+      ]
+    },
+    {
+      "key": "abandoned",
+      "description": "Abandoned backpack in the lobby 11:05-11:17",
+      "suspicious": true,
+      "note": "",
+      "type": "abandoned_object",
+      "zone": "lobby",
+      "start": "11:05",
+      "event_ids": [
+        "evt_000131"
+      ]
+    },
+    {
+      "key": "illegal_parking",
+      "description": "Illegal parking at the gate 13:20-13:55",
+      "suspicious": true,
+      "note": "",
+      "type": "illegal_parking",
+      "zone": "parking",
+      "start": "13:20",
+      "event_ids": [
+        "evt_000175"
+      ]
+    },
+    {
+      "key": "loiter_entrance",
+      "description": "Loitering near the entrance 14:12-14:17",
+      "suspicious": true,
+      "note": "",
+      "type": "loitering",
+      "zone": "entrance",
+      "start": "14:12",
+      "event_ids": [
+        "evt_000200"
+      ]
+    },
+    {
+      "key": "intrusion_day",
+      "description": "Unauthorised entry to the restricted area at 14:55 (office hours)",
+      "suspicious": true,
+      "note": "",
+      "type": "zone_intrusion",
+      "zone": "restricted",
+      "start": "14:55",
+      "event_ids": [
+        "evt_000214"
+      ]
+    },
+    {
+      "key": "fight",
+      "description": "Fight in the parking lot at 16:48",
+      "suspicious": true,
+      "note": "",
+      "type": "fight",
+      "zone": "parking",
+      "start": "16:48",
+      "event_ids": [
+        "evt_000263"
+      ]
+    },
+    {
+      "key": "late_employee",
+      "description": "Late employee enters at 17:25",
+      "suspicious": false,
+      "note": "normal, known employee",
+      "type": "person_enter",
+      "zone": "entrance",
+      "start": "17:25",
+      "event_ids": [
+        "evt_000296"
+      ]
+    },
+    {
+      "key": "cleaner",
+      "description": "Cleaner works after hours 18:02-19:40 incl. restricted area 18:20",
+      "suspicious": false,
+      "note": "benign after-hours case: looks suspicious but is normal",
+      "type": "multiple",
+      "zone": "entrance",
+      "start": "18:02",
+      "event_ids": [
+        "evt_000328",
+        "evt_000336",
+        "evt_000353"
+      ]
+    },
+    {
+      "key": "guard",
+      "description": "Security guard round 19:35-20:10",
+      "suspicious": false,
+      "note": "normal, staff",
+      "type": "multiple",
+      "zone": "entrance",
+      "start": "19:35",
+      "event_ids": [
+        "evt_000352",
+        "evt_000359"
+      ]
+    },
+    {
+      "key": "intrusion_night",
+      "description": "Night intrusion into the restricted area at 23:40",
+      "suspicious": true,
+      "note": "",
+      "type": "zone_intrusion",
+      "zone": "restricted",
+      "start": "23:40",
+      "event_ids": [
+        "evt_000365"
+      ]
+    }
+  ],
+  "qa": [
+    {
+      "q": "How many people entered the building after 17:00?",
+      "type": "count",
+      "answer": 3,
+      "event_ids": [
+        "evt_000296",
+        "evt_000328",
+        "evt_000352"
+      ]
+    },
+    {
+      "q": "How many people entered the building outside office hours (before 08:00 or after 17:00)?",
+      "type": "count",
+      "answer": 15,
+      "event_ids": [
+        "evt_000002",
+        "evt_000003",
+        "evt_000004",
+        "evt_000006",
+        "evt_000008",
+        "evt_000010",
+        "evt_000011",
+        "evt_000012",
+        "evt_000013",
+        "evt_000015",
+        "evt_000017",
+        "evt_000018",
+        "evt_000296",
+        "evt_000328",
+        "evt_000352"
+      ]
+    },
+    {
+      "q": "How many people entered between 08:00 and 09:00?",
+      "type": "count",
+      "answer": 52,
+      "event_ids": [
+        "evt_000019",
+        "evt_000020",
+        "evt_000021",
+        "evt_000022",
+        "evt_000024",
+        "evt_000025",
+        "evt_000026",
+        "evt_000027",
+        "evt_000028",
+        "evt_000029",
+        "evt_000031",
+        "evt_000034",
+        "evt_000035",
+        "evt_000036",
+        "evt_000037",
+        "evt_000039",
+        "evt_000040",
+        "evt_000041",
+        "evt_000042",
+        "evt_000043",
+        "evt_000044",
+        "evt_000045",
+        "evt_000047",
+        "evt_000048",
+        "evt_000049",
+        "evt_000050",
+        "evt_000052",
+        "evt_000054",
+        "evt_000055",
+        "evt_000056",
+        "evt_000057",
+        "evt_000058",
+        "evt_000059",
+        "evt_000060",
+        "evt_000061",
+        "evt_000062",
+        "evt_000063",
+        "evt_000064",
+        "evt_000065",
+        "evt_000066",
+        "evt_000067",
+        "evt_000068",
+        "evt_000069",
+        "evt_000070",
+        "evt_000071",
+        "evt_000072",
+        "evt_000073",
+        "evt_000074",
+        "evt_000075",
+        "evt_000076",
+        "evt_000078",
+        "evt_000079"
+      ]
+    },
+    {
+      "q": "Did anyone enter the restricted area today?",
+      "type": "lookup",
+      "answer": "Yes, 3 entries at 14:55, 18:20, 23:40",
+      "event_ids": [
+        "evt_000214",
+        "evt_000336",
+        "evt_000365"
+      ]
+    },
+    {
+      "q": "Show all incidents involving abandoned objects.",
+      "type": "lookup",
+      "answer": "1 incident at 11:05 in the lobby",
+      "event_ids": [
+        "evt_000131"
+      ]
+    },
+    {
+      "q": "Was anyone loitering near the entrance?",
+      "type": "search",
+      "answer": "Yes, one person at 14:12 for about 5 minutes",
+      "event_ids": [
+        "evt_000200"
+      ]
+    },
+    {
+      "q": "How many vehicles parked illegally?",
+      "type": "count",
+      "answer": 1,
+      "event_ids": [
+        "evt_000175"
+      ]
+    },
+    {
+      "q": "Did anyone fall today?",
+      "type": "lookup",
+      "answer": "Yes, one fall at 09:42 in the lobby",
+      "event_ids": [
+        "evt_000104"
+      ]
+    },
+    {
+      "q": "How many events did cam2 record?",
+      "type": "count",
+      "answer": 34,
+      "event_ids": []
+    },
+    {
+      "q": "What happened between 14:00 and 14:30?",
+      "type": "summary",
+      "key_facts": [
+        "loitering near the entrance 14:12-14:17"
+      ],
+      "event_ids": [
+        "evt_000200"
+      ]
+    },
+    {
+      "q": "Describe the activities around the parking lot.",
+      "type": "summary",
+      "key_facts": [
+        "suspicious loitering 10:40",
+        "illegal parking 13:20-13:55",
+        "fight 16:48",
+        "31 vehicles parked during the day"
+      ],
+      "event_ids": [
+        "evt_000128",
+        "evt_000175",
+        "evt_000263"
+      ]
+    },
+    {
+      "q": "Summarize today's security events.",
+      "type": "summary",
+      "key_facts": [
+        "Crowd at the entrance 08:30-08:40",
+        "Person falls in the lobby at 09:42",
+        "Suspicious loitering in the parking lot at 10:40",
+        "Abandoned backpack in the lobby 11:05-11:17",
+        "Illegal parking at the gate 13:20-13:55",
+        "Loitering near the entrance 14:12-14:17",
+        "Unauthorised entry to the restricted area at 14:55 (office hours)",
+        "Fight in the parking lot at 16:48",
+        "Late employee enters at 17:25",
+        "Cleaner works after hours 18:02-19:40 incl. restricted area 18:20",
+        "Security guard round 19:35-20:10",
+        "Night intrusion into the restricted area at 23:40"
+      ],
+      "event_ids": []
+    },
+    {
+      "q": "Was there a fire in the lobby?",
+      "type": "trap",
+      "answer": "No matching events",
+      "event_ids": []
+    },
+    {
+      "q": "Was there a fight at the entrance?",
+      "type": "trap",
+      "answer": "No matching events (the only fight was in the parking lot)",
+      "event_ids": []
+    },
+    {
+      "q": "Did anyone enter the restricted area between 09:00 and 12:00?",
+      "type": "trap",
+      "answer": "No matching events",
+      "event_ids": []
+    },
+    {
+      "q": "Was there any intrusion between 00:00 and 06:00?",
+      "type": "trap",
+      "answer": "No matching events",
+      "event_ids": []
+    }
+  ]
+}

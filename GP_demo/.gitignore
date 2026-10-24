@@ -1,0 +1,3 @@
+/logs/
+/.env
+/qdrant_data/

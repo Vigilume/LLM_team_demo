@@ -8,13 +8,22 @@ from pathlib import Path
 from typing import Any
 
 import requests
+import structlog
 import streamlit as st
 from dotenv import load_dotenv
 
+from logging_config import configure_logging, log_execution
+
 APP_DIR = Path(__file__).resolve().parent
 load_dotenv(APP_DIR / ".env")
+os.environ.setdefault("LOG_FILE", "logs/streamlit.jsonl")
+configure_logging()
+logger = structlog.get_logger(__name__)
 API_URL = os.getenv("VIGILUME_API_URL", "http://localhost:5000").rstrip("/")
 UPLOADS_DIR = Path(os.getenv("UPLOADS_DIR", str(APP_DIR / "uploads"))).resolve()
+EVENT_REFERENCE_PHOTOS_DIR = Path(
+    os.getenv("EVENT_REFERENCE_PHOTOS_DIR", str(APP_DIR / "source"))
+).resolve()
 POLL_INTERVAL = max(0.5, float(os.getenv("VIGILUME_POLL_INTERVAL", "1")))
 
 st.set_page_config(
@@ -174,6 +183,7 @@ st.markdown(
 )
 
 
+@log_execution
 def _escape_scratchpad(text: str) -> str:
     """Escape HTML and Markdown-sensitive characters for raw HTML containers."""
     return (
@@ -184,24 +194,58 @@ def _escape_scratchpad(text: str) -> str:
     )
 
 
-def _retrieved_filenames(events: list[dict[str, Any]]) -> list[str]:
-    filenames: list[str] = []
+@log_execution
+def _retrieved_photos(events: list[dict[str, Any]]) -> list[dict[str, str]]:
+    photos: list[dict[str, str]] = []
     for event in events:
-        if event.get("type") != "tool_result" or event.get("name") != "retrieve_images":
+        if event.get("type") != "tool_result":
             continue
-        filenames.extend(re.findall(r"filename=([^\s]+)", str(event.get("content", ""))))
-    return list(dict.fromkeys(filenames))
+        name = event.get("name")
+        content = str(event.get("content", ""))
+        if name == "reference_event_photos":
+            try:
+                references = json.loads(content)
+            except json.JSONDecodeError:
+                continue
+            if isinstance(references, list):
+                photos.extend(
+                    {
+                        "filename": item["filename"],
+                        "kind": "event_reference",
+                        "event_id": item["event_id"],
+                    }
+                    for item in references
+                    if isinstance(item, dict)
+                    and isinstance(item.get("filename"), str)
+                    and isinstance(item.get("event_id"), str)
+                )
+        elif name == "retrieve_images":
+            photos.extend(
+                {"filename": match, "kind": "visual_search"}
+                for match in re.findall(r"filename=(.+)$", content, flags=re.MULTILINE)
+            )
+    seen = set()
+    unique = []
+    for photo in photos:
+        key = (photo["kind"], photo["filename"])
+        if key not in seen:
+            seen.add(key)
+            unique.append(photo)
+    return unique
 
 
-def _safe_upload_path(filename: str) -> Path | None:
-    candidate = (UPLOADS_DIR / filename).resolve()
+@log_execution
+def _safe_photo_path(photo: dict[str, str]) -> Path | None:
+    root = EVENT_REFERENCE_PHOTOS_DIR if photo.get("kind") == "event_reference" else UPLOADS_DIR
+    candidate = (root / photo["filename"]).resolve()
     try:
-        candidate.relative_to(UPLOADS_DIR)
+        candidate.relative_to(root)
     except ValueError:
         return None
     return candidate if candidate.is_file() else None
 
 
+@log_execution
 def _render_scratchpad(target: Any, events: list[dict[str, Any]]) -> None:
     target.empty()
     with target.container():
@@ -258,19 +302,32 @@ def _render_scratchpad(target: Any, events: list[dict[str, Any]]) -> None:
         )
 
 
-def _render_images(filenames: list[str]) -> None:
-    available = [(name, _safe_upload_path(name)) for name in filenames]
-    available = [(name, path) for name, path in available if path is not None]
-    if not filenames:
+@log_execution
+def _render_images(photos: list[dict[str, str]]) -> None:
+    if not photos:
         return
-    st.markdown("#### Retrieved photos")
-    if not available:
-        st.caption("The agent returned image filenames, but no matching local upload was found.")
-        return
-    columns = st.columns(min(3, len(available)))
-    for index, (filename, path) in enumerate(available):
-        with columns[index % len(columns)]:
-            st.image(str(path), caption=filename, use_container_width=True)
+    for kind, heading in (
+        ("event_reference", "Event reference photos"),
+        ("visual_search", "Visual image search results"),
+    ):
+        selected = [photo for photo in photos if photo.get("kind") == kind]
+        if not selected:
+            continue
+        available = [(photo, _safe_photo_path(photo)) for photo in selected]
+        available = [(photo, path) for photo, path in available if path is not None]
+        st.markdown(f"#### {heading}")
+        if not available:
+            st.caption("The agent returned photo references, but no matching local files were found.")
+            continue
+        columns = st.columns(min(3, len(available)))
+        for index, (photo, path) in enumerate(available):
+            with columns[index % len(columns)]:
+                caption = (
+                    f"{photo['event_id']} · {photo['filename']}"
+                    if kind == "event_reference"
+                    else photo["filename"]
+                )
+                st.image(str(path), caption=caption, use_container_width=True)
 
 
 if "messages" not in st.session_state:
@@ -330,6 +387,7 @@ with activity_column:
 
 prompt = st.chat_input("Ask about an event, request a summary, or search images...")
 if prompt:
+    logger.info("chat.prompt.submitted", prompt_length=len(prompt))
     user_msg = {"role": "user", "content": prompt}
     st.session_state.messages.append(user_msg)
     with chat_column:
@@ -361,7 +419,7 @@ if prompt:
                     reply = sync_resp.json()
                     events = reply.get("events", [])
                     answer = reply.get("answer", "")
-                    images = _retrieved_filenames(events)
+                    images = _retrieved_photos(events)
                     st.markdown(answer)
                     _render_images(images)
             _render_scratchpad(activity_view, events)
@@ -437,7 +495,7 @@ if active_job:
                 )
                 if job["status"] == "completed":
                     active_job["answer"] = job.get("answer", "")
-                    active_job["images"] = _retrieved_filenames(active_job["events"])
+                    active_job["images"] = _retrieved_photos(active_job["events"])
                 elif job["status"] == "failed":
                     active_job["error"] = job.get("error", "Agent job failed.")
                 if active_job["status"] in {"queued", "running"}:

@@ -1,7 +1,8 @@
 """FastAPI endpoints for indexing text/images and chatting with the agent."""
-import logging
 import json
 import os
+import time
+import traceback
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
@@ -11,14 +12,21 @@ from typing import Any, Literal
 from uuid import uuid4
 
 from dotenv import load_dotenv
+import structlog
+from structlog.contextvars import bind_contextvars, clear_contextvars
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from pydantic import BaseModel, Field
+
+from logging_config import configure_logging, log_execution
+
+load_dotenv()
+os.environ.setdefault("LOG_FILE", "logs/app.jsonl")
+configure_logging()
+logger = structlog.get_logger(__name__)
 
 from agent import run_agent
 from index_uploads import index_upload_directory
 from vdb import get_vector_db
-
-load_dotenv()
 
 UPLOADS_DIR = FilePath(os.getenv("UPLOADS_DIR", "./uploads")).resolve()
 EVENTS_JSON_PATH = FilePath(
@@ -43,7 +51,6 @@ DEFAULT_IMAGE_EXTENSIONS = {
 
 UPLOADS_DIR.mkdir(parents=True, exist_ok=True)
 app = FastAPI(title="Project Knowledge Agent API", version="1.0.0")
-logger = logging.getLogger(__name__)
 CHAT_JOB_EXECUTOR = ThreadPoolExecutor(
     max_workers=max(1, int(os.getenv("CHAT_JOB_WORKERS", "2"))),
     thread_name_prefix="chat-job",
@@ -52,6 +59,47 @@ CHAT_JOBS: dict[str, "ChatJob"] = {}
 CHAT_JOBS_LOCK = Lock()
 MAX_CHAT_EVENTS = 500
 MAX_CHAT_EVENT_CONTENT = 8000
+
+
+@app.middleware("http")
+async def log_http_request(request, call_next):
+    request_id = uuid4().hex
+    started_ns = time.perf_counter_ns()
+    clear_contextvars()
+    bind_contextvars(request_id=request_id)
+    logger.info(
+        "http.request.started",
+        request_id=request_id,
+        method=request.method,
+        path=request.url.path,
+    )
+    try:
+        response = await call_next(request)
+    except Exception as error:
+        duration_ms = (time.perf_counter_ns() - started_ns) / 1_000_000
+        logger.error(
+            "http.request.failed",
+            request_id=request_id,
+            method=request.method,
+            path=request.url.path,
+            duration_ms=round(duration_ms, 3),
+            error_type=type(error).__name__,
+            stack_trace="".join(traceback.format_tb(error.__traceback__)),
+        )
+        raise
+    else:
+        duration_ms = (time.perf_counter_ns() - started_ns) / 1_000_000
+        logger.info(
+            "http.request.completed",
+            request_id=request_id,
+            method=request.method,
+            path=request.url.path,
+            status_code=response.status_code,
+            duration_ms=round(duration_ms, 3),
+        )
+        return response
+    finally:
+        clear_contextvars()
 
 
 @dataclass
@@ -75,6 +123,7 @@ class ChatRequest(BaseModel):
     project_id: str = "default"
 
 
+@log_execution
 def _chat_job_response(job: ChatJob) -> dict[str, Any]:
     response: dict[str, Any] = {
         "job_id": job.job_id,
@@ -90,6 +139,7 @@ def _chat_job_response(job: ChatJob) -> dict[str, Any]:
     return response
 
 
+@log_execution
 def _append_chat_event(job_id: str, event: dict[str, Any]) -> None:
     entry = dict(event)
     entry["timestamp"] = datetime.now(timezone.utc).isoformat()
@@ -104,6 +154,7 @@ def _append_chat_event(job_id: str, event: dict[str, Any]) -> None:
             job.events.append(entry)
 
 
+@log_execution
 def _execute_chat_job(job_id: str, message: str, project_id: str) -> None:
     with CHAT_JOBS_LOCK:
         job = CHAT_JOBS.get(job_id)
@@ -118,8 +169,13 @@ def _execute_chat_job(job_id: str, message: str, project_id: str) -> None:
             project_id=project_id,
             event_callback=lambda event: _append_chat_event(job_id, event),
         )
-    except Exception:
-        logger.exception("Chat job %s failed", job_id)
+    except Exception as error:
+        logger.error(
+            "chat_job.failed",
+            job_id=job_id,
+            error_type=type(error).__name__,
+            stack_trace="".join(traceback.format_tb(error.__traceback__)),
+        )
         with CHAT_JOBS_LOCK:
             job.status = "failed"
             job.error = "The agent failed while processing this request."
@@ -136,11 +192,13 @@ def _execute_chat_job(job_id: str, message: str, project_id: str) -> None:
 
 
 @app.get("/health")
+@log_execution
 def health():
     return {"status": "ok"}
 
 
 @app.post("/upload/text", status_code=201)
+@log_execution
 def upload_text(request: TextUpload):
     """Accept a JSON text record, create its embedding, and store it in Qdrant."""
     point_id = get_vector_db().insert_text(
@@ -152,6 +210,7 @@ def upload_text(request: TextUpload):
 
 
 @app.post("/upload/events", status_code=201)
+@log_execution
 def upload_events(project_id: str = "default"):
     """Read events.json and index its captions with complete event payloads."""
     try:
@@ -178,6 +237,7 @@ def upload_events(project_id: str = "default"):
 
 
 @app.post("/upload/images", status_code=201)
+@log_execution
 async def upload_image(
     file: UploadFile = File(...),
     project_id: str = Form("default"),
@@ -223,6 +283,7 @@ async def upload_image(
 
 
 @app.post("/upload/images/index")
+@log_execution
 def index_uploaded_images(project_id: str = "default"):
     """Index supported images already present in UPLOADS_DIR."""
     try:
@@ -232,6 +293,7 @@ def index_uploaded_images(project_id: str = "default"):
 
 
 @app.post("/chat")
+@log_execution
 def chat(request: ChatRequest):
     """Answer a normal chat request directly; this endpoint does not create a job."""
     events: list[dict[str, Any]] = []
@@ -253,7 +315,11 @@ def chat(request: ChatRequest):
             event_callback=record_event,
         )
     except Exception as error:
-        logger.exception("Synchronous chat request failed")
+        logger.error(
+            "chat.request.failed",
+            error_type=type(error).__name__,
+            stack_trace="".join(traceback.format_tb(error.__traceback__)),
+        )
         raise HTTPException(status_code=500, detail="The agent failed while processing this request.") from error
     return {
         "project_id": request.project_id,
@@ -264,6 +330,7 @@ def chat(request: ChatRequest):
 
 
 @app.post("/chat/jobs", status_code=202)
+@log_execution
 def create_chat_job(request: ChatRequest):
     """Start an async chat job and return its ID for live status/scratchpad polling."""
     job_id = uuid4().hex
@@ -278,8 +345,13 @@ def create_chat_job(request: ChatRequest):
             request.message,
             request.project_id,
         )
-    except Exception:
-        logger.exception("Could not start chat job %s", job_id)
+    except Exception as error:
+        logger.error(
+            "chat_job.submit_failed",
+            job_id=job_id,
+            error_type=type(error).__name__,
+            stack_trace="".join(traceback.format_tb(error.__traceback__)),
+        )
         with CHAT_JOBS_LOCK:
             job.status = "failed"
             job.error = "The chat job could not be started."
@@ -289,6 +361,7 @@ def create_chat_job(request: ChatRequest):
 
 
 @app.get("/chat/jobs/{job_id}")
+@log_execution
 def get_chat_job(job_id: str):
     """Return async chat job status, live events, and final answer."""
     with CHAT_JOBS_LOCK:
@@ -299,6 +372,7 @@ def get_chat_job(job_id: str):
 
 
 @app.post("/summary", status_code=202)
+@log_execution
 def summarize_interval(request: ChatRequest):
     """Start an interval-summary job and return its ID for status polling."""
     job_id = uuid4().hex
@@ -313,8 +387,13 @@ def summarize_interval(request: ChatRequest):
             f"Summarize the requested event interval. User request: {request.message}",
             request.project_id,
         )
-    except Exception:
-        logger.exception("Could not start chat job %s", job_id)
+    except Exception as error:
+        logger.error(
+            "summary_job.submit_failed",
+            job_id=job_id,
+            error_type=type(error).__name__,
+            stack_trace="".join(traceback.format_tb(error.__traceback__)),
+        )
         with CHAT_JOBS_LOCK:
             job.status = "failed"
             job.error = "The chat job could not be started."
@@ -324,6 +403,7 @@ def summarize_interval(request: ChatRequest):
 
 
 @app.get("/summary/{job_id}")
+@log_execution
 def get_summary_job(job_id: str):
     """Return summary job status and, when complete, its answer."""
     with CHAT_JOBS_LOCK:

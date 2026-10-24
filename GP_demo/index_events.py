@@ -7,11 +7,14 @@ from typing import Any
 
 from dotenv import load_dotenv
 
+from logging_config import configure_logging, log_execution
 from vdb import get_vector_db
 
 load_dotenv()
+configure_logging()
 
 
+@log_execution
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(

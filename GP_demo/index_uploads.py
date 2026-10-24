@@ -5,15 +5,19 @@ import os
 from pathlib import Path
 from typing import Any
 
+import structlog
 from dotenv import load_dotenv
 
+from logging_config import configure_logging, log_execution
 from vdb import get_vector_db
 
 load_dotenv()
+configure_logging()
 
 IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".jfif", ".png", ".gif", ".webp"}
 
 
+@log_execution
 def indexed_filenames(vector_db, project_id: str) -> set[str]:
     filenames = set()
     offset = None
@@ -35,6 +39,7 @@ def indexed_filenames(vector_db, project_id: str) -> set[str]:
             return filenames
 
 
+@log_execution
 def index_upload_directory(
     directory: str | Path,
     project_id: str = "default",
@@ -71,8 +76,21 @@ def index_upload_directory(
             indexed.append({"id": point_id, "filename": filename})
             existing.add(filename)
         except Exception as error:
+            structlog.get_logger(__name__).warning(
+                "image_upload_index.item_failed",
+                filename=filename,
+                error_type=type(error).__name__,
+            )
             errors.append({"filename": filename, "error": str(error)})
 
+    structlog.get_logger(__name__).info(
+        "image_upload_index.completed",
+        project_id=project_id,
+        scanned=len(images),
+        indexed=len(indexed),
+        skipped=skipped,
+        failed=len(errors),
+    )
     return {
         "project_id": project_id,
         "scanned": len(images),
@@ -82,6 +100,7 @@ def index_upload_directory(
     }
 
 
+@log_execution
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(

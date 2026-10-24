@@ -6,10 +6,18 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any, Callable
 
+import structlog
+from dotenv import load_dotenv
 from langchain_core.language_models import BaseChatModel
 from langchain_core.tools import tool
 
+from attach_event_metadata import read_event_reference
+from logging_config import configure_logging, log_execution
 from vdb import get_vector_db
+
+load_dotenv()
+configure_logging()
+logger = structlog.get_logger(__name__)
 
 
 _EVENT_FILTER_TYPES: dict[str, type] = {
@@ -48,6 +56,7 @@ _EVENT_TIME_RANGES = {
 }
 
 
+@log_execution
 def _read_events_json() -> list[dict[str, Any]]:
     default_path = Path(__file__).with_name("events.json")
     path = Path(os.getenv("EVENTS_JSON_PATH", str(default_path))).resolve()
@@ -60,6 +69,7 @@ def _read_events_json() -> list[dict[str, Any]]:
     return events
 
 
+@log_execution
 def _search_event_records(
     events: list[dict[str, Any]],
     filters: dict[str, str | int | float | bool | None],
@@ -267,6 +277,7 @@ def _search_event_records(
     return matching_events[offset : offset + limit], len(matching_events)
 
 
+@log_execution
 def _event_start_date_coverage(events: list[dict[str, Any]]) -> dict[str, str] | None:
     dates = sorted(
         {
@@ -278,6 +289,7 @@ def _event_start_date_coverage(events: list[dict[str, Any]]) -> dict[str, str] |
     return {"from": dates[0], "through": dates[-1]} if dates else None
 
 
+@log_execution
 def build_tools(
     llm: BaseChatModel,
     project_id: str = "default",
@@ -288,6 +300,7 @@ def build_tools(
     summary_model = summary_llm or llm
 
     def _emit_progress(tool_name: str, message: str) -> None:
+        logger.info("tool.progress", tool_name=tool_name, progress=message)
         print(f"[tool progress: {tool_name}] {message}", flush=True)
         if event_callback is not None:
             event_callback(
@@ -299,6 +312,7 @@ def build_tools(
             )
 
     @tool
+    @log_execution
     def retrieve_text(
         query: str,
         limit: int = 5,
@@ -342,6 +356,12 @@ def build_tools(
             event_filters=event_filters,
             hybrid=True,
         )
+        logger.info(
+            "event_retrieval.completed",
+            retrieval_mode="hybrid_text",
+            hit_count=len(hits),
+            filter_fields=sorted(event_filters),
+        )
         if not hits:
             return "No matching text documents or events were found."
         events = [hit["event"] for hit in hits if isinstance(hit.get("event"), dict)]
@@ -352,6 +372,7 @@ def build_tools(
         )
 
     @tool
+    @log_execution
     def search_db(
         filters: dict[str, str | int | float | bool | None],
         limit: int = 50,
@@ -373,7 +394,20 @@ def build_tools(
                 events, filters, limit, offset
             )
         except ValueError as error:
+            logger.warning(
+                "event_database.search.invalid_filters",
+                filter_fields=sorted(filters),
+                error_type=type(error).__name__,
+            )
             return f"Invalid database search: {error}"
+
+        logger.info(
+            "event_database.search.completed",
+            filter_fields=sorted(filters),
+            total_matches=total_matches,
+            returned=len(matching_events),
+            offset=offset,
+        )
 
         return json.dumps(
             {
@@ -389,6 +423,7 @@ def build_tools(
         )
 
     @tool
+    @log_execution
     def summarize_events(
         start_date: str | None = None,
         end_date: str | None = None,
@@ -585,6 +620,12 @@ def build_tools(
             add_summary(str(batch_note.content).strip())
             offset += len(batch)
 
+        logger.info(
+            "event_summary.completed",
+            matched_events=total_matches or 0,
+            pages=(offset + page_size - 1) // page_size,
+        )
+
         if not total_matches:
             message = "No events matched the requested interval and filters."
             if date_coverage:
@@ -612,13 +653,23 @@ def build_tools(
         )
 
     @tool
+    @log_execution
     def retrieve_images(query: str, limit: int = 5) -> str:
-        """Find visually similar indexed images and return their IDs and metadata."""
+        """Search Qdrant image vectors for visually similar uploaded images.
+
+        Use only for visual image search or comparison. For photos linked to known
+        events by event_id, use reference_event_photos instead.
+        """
         hits = get_vector_db().search(
             query,
             project_id=project_id,
             kind="image",
             limit=limit,
+        )
+        logger.info(
+            "image_retrieval.completed",
+            retrieval_mode="visual_similarity",
+            hit_count=len(hits),
         )
         if not hits:
             return "No matching images were found."
@@ -628,6 +679,50 @@ def build_tools(
         )
 
     @tool
+    @log_execution
+    def reference_event_photos(event_ids: list[str]) -> str:
+        """Look up demo photos attached to exact event IDs, without image search.
+
+        Use this after retrieving event records. It reads event_id metadata from
+        local source/ JPEGs and does not run visual similarity search.
+        """
+        requested_ids = list(dict.fromkeys(event_ids))
+        if not requested_ids:
+            return "No event IDs were provided."
+        if len(requested_ids) > 10:
+            return "Look up at most 10 event IDs at a time."
+        if any(not isinstance(event_id, str) or not event_id.strip() for event_id in requested_ids):
+            return "Every event ID must be a non-empty string."
+
+        photos_dir = Path(
+            os.getenv(
+                "EVENT_REFERENCE_PHOTOS_DIR",
+                str(Path(__file__).with_name("source")),
+            )
+        ).resolve()
+        if not photos_dir.is_dir():
+            return "The event reference photo directory is unavailable."
+
+        requested = set(requested_ids)
+        matches = []
+        for photo_path in sorted(photos_dir.iterdir()):
+            if not photo_path.is_file() or photo_path.suffix.lower() not in {".jpg", ".jpeg", ".jfif"}:
+                continue
+            try:
+                event_id = read_event_reference(photo_path)
+            except (OSError, ValueError):
+                continue
+            if event_id in requested:
+                matches.append({"event_id": event_id, "filename": photo_path.name})
+        logger.info(
+            "event_photo_reference.lookup_completed",
+            requested_event_count=len(requested),
+            photo_count=len(matches),
+        )
+        return json.dumps(matches, ensure_ascii=False)
+
+    @tool
+    @log_execution
     def summarize_text(text: str) -> str:
         """Create a concise summary of the supplied text using the chat model."""
         response = summary_model.invoke(
@@ -637,4 +732,11 @@ def build_tools(
         )
         return str(response.content).strip()
 
-    return [summarize_events, search_db, retrieve_text, retrieve_images, summarize_text]
+    return [
+        summarize_events,
+        search_db,
+        retrieve_text,
+        reference_event_photos,
+        retrieve_images,
+        summarize_text,
+    ]

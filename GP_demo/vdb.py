@@ -12,8 +12,14 @@ from dotenv import load_dotenv
 from langchain_openai import OpenAIEmbeddings
 from langsmith import traceable
 from qdrant_client import QdrantClient, models
+import structlog
 
 load_dotenv()
+
+from logging_config import configure_logging, log_execution
+
+configure_logging()
+logger = structlog.get_logger(__name__)
 
 _EVENT_FILTER_FIELDS = {
     "event_id": "event.event_id",
@@ -69,6 +75,7 @@ def _tokenize_query_or_doc(text: str, drop_stopwords: bool = True) -> list[str]:
 class VectorDB:
     """Store and search project text and image records in Qdrant."""
 
+    @log_execution
     def __init__(self) -> None:
         qdrant_url = os.getenv("QDRANT_URL", "").strip()
         qdrant_api_key = os.getenv("QDRANT_API_KEY", "").strip() or None
@@ -146,6 +153,7 @@ class VectorDB:
         self._ensure_collection(self.text_collection, self.text_dimensions)
         self._ensure_collection(self.image_collection, self.image_dimensions)
 
+    @log_execution
     def _ensure_collection(self, name: str, dimensions: int) -> None:
         if self.client.collection_exists(name):
             vectors = self.client.get_collection(name).config.params.vectors
@@ -166,6 +174,7 @@ class VectorDB:
             ),
         )
 
+    @log_execution
     def _load_siglip2(self) -> None:
         if self._siglip2_model is not None:
             return
@@ -200,6 +209,7 @@ class VectorDB:
             self._siglip2_model.to(self._siglip2_device)
             self._siglip2_model.eval()
 
+    @log_execution
     def _siglip2_vector(self, features: Any) -> list[float]:
         if not hasattr(features, "detach"):
             features = features.pooler_output
@@ -214,6 +224,7 @@ class VectorDB:
             )
         return result
 
+    @log_execution
     def _embed_image_text(self, text: str) -> list[float]:
         self._load_siglip2()
         inputs = self._siglip2_processor(
@@ -229,6 +240,7 @@ class VectorDB:
             features = self._siglip2_model.get_text_features(**inputs)
         return self._siglip2_vector(features)
 
+    @log_execution
     def _embed_image(self, image_path: str | Path) -> list[float]:
         from PIL import Image, ImageOps
 
@@ -245,6 +257,7 @@ class VectorDB:
             features = self._siglip2_model.get_image_features(**inputs)
         return self._siglip2_vector(features)
 
+    @log_execution
     def _embed_text(self, text: str) -> list[float]:
         vector = self.text_embedding.embed_query(text)
         if len(vector) != self.text_dimensions:
@@ -254,6 +267,7 @@ class VectorDB:
             )
         return vector
 
+    @log_execution
     def _upsert(
         self,
         collection: str,
@@ -281,6 +295,7 @@ class VectorDB:
         }
 
     @traceable(name="qdrant.insert_text")
+    @log_execution
     def insert_text(
         self,
         text: str,
@@ -302,6 +317,7 @@ class VectorDB:
         return identifier
 
     @traceable(name="qdrant.insert_image")
+    @log_execution
     def insert_image(
         self,
         image_path: str | Path,
@@ -323,6 +339,7 @@ class VectorDB:
         )
         return identifier
 
+    @log_execution
     def insert_many(self, records: Iterable[dict[str, Any]]) -> list[str]:
         """Insert text or image records and return their point IDs."""
         identifiers = []
@@ -342,6 +359,7 @@ class VectorDB:
         return identifiers
 
     @traceable(name="qdrant.insert_events")
+    @log_execution
     def insert_events(
         self,
         events: Iterable[dict[str, Any]],
@@ -398,9 +416,16 @@ class VectorDB:
                 points=points[start : start + 100],
                 wait=True,
             )
+        logger.info(
+            "qdrant.events.inserted",
+            project_id=project_id,
+            event_count=len(points),
+            batch_count=(len(points) + 99) // 100,
+        )
         return identifiers
 
     @staticmethod
+    @log_execution
     def _project_filter(
         project_id: str,
         event_filters: dict[str, str | bool] | None = None,
@@ -430,6 +455,7 @@ class VectorDB:
             must=conditions
         )
 
+    @log_execution
     def _collections_for(self, kind: str | None) -> list[tuple[str, str]]:
         if kind not in (None, "text", "image"):
             raise ValueError("kind must be None, 'text', or 'image'")
@@ -440,6 +466,7 @@ class VectorDB:
         kinds = ("text", "image") if kind is None else (kind,)
         return [(item, collections[item]) for item in kinds]
 
+    @log_execution
     def _scroll_text_records(
         self,
         project_filter: models.Filter,
@@ -462,6 +489,7 @@ class VectorDB:
                 break
         return records
 
+    @log_execution
     def _keyword_search_text(
         self,
         query: str,
@@ -566,6 +594,7 @@ class VectorDB:
         scored_hits.sort(key=lambda item: item.get("score", 0.0), reverse=True)
         return scored_hits[:limit]
 
+    @log_execution
     def _fuse_hybrid_text_results(
         self,
         semantic_hits: list[dict[str, Any]],
@@ -632,6 +661,7 @@ class VectorDB:
         return results
 
     @traceable(name="qdrant.search")
+    @log_execution
     def search(
         self,
         query: str,
@@ -686,8 +716,16 @@ class VectorDB:
             results.extend(modality_hits)
 
         results.sort(key=lambda item: item.get("score", 0), reverse=True)
+        logger.info(
+            "qdrant.search.completed",
+            project_id=project_id,
+            kind=kind or "all",
+            hit_count=len(results[:result_limit]),
+            hybrid=hybrid,
+        )
         return results[:result_limit]
 
+    @log_execution
     def _delete_from_collections(
         self,
         selector: models.PointIdsList | models.FilterSelector,
@@ -700,17 +738,20 @@ class VectorDB:
             )
 
     @traceable(name="qdrant.delete")
+    @log_execution
     def delete(self, point_ids: list[str | int]) -> None:
         """Delete point IDs from the text and image collections."""
         if point_ids:
             self._delete_from_collections(models.PointIdsList(points=point_ids))
 
     @traceable(name="qdrant.delete_project")
+    @log_execution
     def delete_project(self, project_id: str) -> None:
         """Delete all text and image points belonging to a project."""
         selector = models.FilterSelector(filter=self._project_filter(project_id))
         self._delete_from_collections(selector)
 
+    @log_execution
     def close(self) -> None:
         self.client.close()
 
@@ -718,6 +759,7 @@ class VectorDB:
 _instance: VectorDB | None = None
 
 
+@log_execution
 def get_vector_db() -> VectorDB:
     """Return the process-wide VectorDB instance, creating it on first use."""
     global _instance

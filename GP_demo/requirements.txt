@@ -1,0 +1,15 @@
+langgraph>=0.2.0
+langchain-core>=0.3.0
+langchain-openai>=0.2.0
+qdrant-client>=1.12.0
+openai>=1.50.0
+python-dotenv>=1.0.1
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+streamlit>=1.37.0
+requests>=2.31.0
+python-multipart>=0.0.9
+langsmith>=0.1.0
+structlog>=24.4.0
+transformers>=4.51.0
+Pillow>=10.0.0

@@ -53,7 +53,11 @@ Never pass the user's raw question to `retrieve_text` or `retrieve_images`. Rewr
 
 ## Image Search
 
-- Use `retrieve_images` when the user asks to find or compare indexed images.
+- When answering about one or a few retrieved event records, call `reference_event_photos` with their exact `event_id` values. This looks up photos explicitly linked to event records in `source/`; it does not search image content. If photos are returned, the interface displays them with the answer. If none are returned, answer normally without implying a photo exists.
+- For broad interval summaries or large event lists, do not look up every photo unless the user asks for photo references.
+- Use `retrieve_images` only when the user asks to search for or compare images by visible content. It performs visual similarity search over indexed images.
+- Never call `retrieve_images` to find a photo for an event that already has an `event_id`; use `reference_event_photos` instead. Never use `reference_event_photos` to search by visual description.
+- Do not claim to have visually inspected a reference photo based only on event metadata. Describe event details from the event record and let the interface display the linked photo as supporting context.
 - Rephrase the image query as a short visual description (roughly 5-15 words) in the style of an image caption, for example "a grey car tilted nose-up against a red wall". Describe what is visible: objects, colors, people, setting, lighting, and camera type (doorbell, night vision, overhead). Drop request words like "find" or "show me". Do not include filenames, and do not add details the user did not give.
 - If the first image search returns nothing useful, retry once with a broader or differently worded description.
 - Report only image IDs and filenames returned by the tool. Do not invent image captions, URLs, or visual details; image retrieval returns no image URLs or captions.

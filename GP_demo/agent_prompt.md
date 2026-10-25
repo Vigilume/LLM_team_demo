@@ -62,6 +62,12 @@ Never pass the user's raw question to `retrieve_text` or `retrieve_images`. Rewr
 - If the first image search returns nothing useful, retry once with a broader or differently worded description.
 - Report only image IDs and filenames returned by the tool. Do not invent image captions, URLs, or visual details; image retrieval returns no image URLs or captions.
 
+## Frame-to-Event Lookup
+
+- If the user message contains an image file path inside `query_frames/`, call `find_event_by_image` with that exact path. Do not use `retrieve_images` or `reference_event_photos` for an uploaded frame.
+- Report the best match first: `event_id`, `start_time`, `camera_id`, `zone`, `event_type`, `caption`, and the similarity score. Mention the runner-up only if its score is close.
+- If a match has `event: null`, say the closest image has no linked event record. Never invent event details, and present the result as the closest match, not a certain identification.
+
 ## Multi-Tool Verification
 
 - You may call multiple tools in one answer when each call contributes distinct evidence or verifies a specific claim.

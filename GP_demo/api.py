@@ -1,4 +1,5 @@
 """FastAPI endpoints for indexing text/images and chatting with the agent."""
+
 import json
 import os
 import time
@@ -27,6 +28,10 @@ logger = structlog.get_logger(__name__)
 from agent import run_agent
 from index_uploads import index_upload_directory
 from vdb import get_vector_db
+from tools import match_frame_to_event
+
+QUERY_FRAMES_DIR = FilePath(os.getenv("QUERY_FRAMES_DIR", "./query_frames")).resolve()
+QUERY_FRAMES_DIR.mkdir(parents=True, exist_ok=True)
 
 UPLOADS_DIR = FilePath(os.getenv("UPLOADS_DIR", "./uploads")).resolve()
 EVENTS_JSON_PATH = FilePath(
@@ -145,7 +150,9 @@ def _append_chat_event(job_id: str, event: dict[str, Any]) -> None:
     entry["timestamp"] = datetime.now(timezone.utc).isoformat()
     content = entry.get("content")
     if isinstance(content, str) and len(content) > MAX_CHAT_EVENT_CONTENT:
-        entry["content"] = content[:MAX_CHAT_EVENT_CONTENT] + "\n[activity output truncated]"
+        entry["content"] = (
+            content[:MAX_CHAT_EVENT_CONTENT] + "\n[activity output truncated]"
+        )
         entry["truncated"] = True
 
     with CHAT_JOBS_LOCK:
@@ -181,7 +188,10 @@ def _execute_chat_job(job_id: str, message: str, project_id: str) -> None:
             job.error = "The agent failed while processing this request."
         _append_chat_event(
             job_id,
-            {"type": "agent_status", "message": "Agent failed; see server logs for details."},
+            {
+                "type": "agent_status",
+                "message": "Agent failed; see server logs for details.",
+            },
         )
         return
 
@@ -216,12 +226,20 @@ def upload_events(project_id: str = "default"):
     try:
         events = json.loads(EVENTS_JSON_PATH.read_text(encoding="utf-8"))
     except FileNotFoundError as error:
-        raise HTTPException(status_code=404, detail="events.json was not found") from error
+        raise HTTPException(
+            status_code=404, detail="events.json was not found"
+        ) from error
     except (OSError, json.JSONDecodeError) as error:
-        raise HTTPException(status_code=400, detail=f"Could not read events.json: {error}") from error
+        raise HTTPException(
+            status_code=400, detail=f"Could not read events.json: {error}"
+        ) from error
 
-    if not isinstance(events, list) or any(not isinstance(event, dict) for event in events):
-        raise HTTPException(status_code=422, detail="events.json must contain an array of event objects")
+    if not isinstance(events, list) or any(
+        not isinstance(event, dict) for event in events
+    ):
+        raise HTTPException(
+            status_code=422, detail="events.json must contain an array of event objects"
+        )
 
     try:
         point_ids = get_vector_db().insert_events(events, project_id=project_id)
@@ -257,7 +275,9 @@ async def upload_image(
     if not content:
         raise HTTPException(status_code=400, detail="The uploaded file is empty.")
     if len(content) > MAX_UPLOAD_SIZE:
-        raise HTTPException(status_code=413, detail=f"Image exceeds {MAX_UPLOAD_SIZE_MB} MB.")
+        raise HTTPException(
+            status_code=413, detail=f"Image exceeds {MAX_UPLOAD_SIZE_MB} MB."
+        )
 
     filename = f"{uuid4().hex}{extension}"
     destination = UPLOADS_DIR / filename
@@ -292,6 +312,40 @@ def index_uploaded_images(project_id: str = "default"):
         raise HTTPException(status_code=404, detail=str(error)) from error
 
 
+@app.post("/search/image")
+@log_execution
+async def search_by_image(
+    file: UploadFile = File(...),
+    project_id: str = Form("default"),
+    limit: int = Form(3),
+):
+    """Match an uploaded frame to the closest indexed frames and their events."""
+    content_type = file.content_type or ""
+    suffix = FilePath(file.filename or "").suffix.lower()
+    allowed_extensions = ALLOWED_IMAGE_TYPES.get(content_type)
+    if allowed_extensions is None or (suffix and suffix not in allowed_extensions):
+        raise HTTPException(
+            status_code=415, detail="Upload a JPEG/JFIF, PNG, GIF, or WebP image."
+        )
+    content = await file.read(MAX_UPLOAD_SIZE + 1)
+    if not content or len(content) > MAX_UPLOAD_SIZE:
+        raise HTTPException(status_code=400, detail="Image is empty or too large.")
+
+    destination = (
+        QUERY_FRAMES_DIR
+        / f"{uuid4().hex}{suffix or DEFAULT_IMAGE_EXTENSIONS[content_type]}"
+    )
+    destination.write_bytes(content)
+    try:
+        result = match_frame_to_event(destination, project_id=project_id, limit=limit)
+    except ValueError as error:
+        raise HTTPException(status_code=422, detail=str(error)) from error
+    finally:
+        await file.close()
+    result["query_file"] = destination.name
+    return result
+
+
 @app.post("/chat")
 @log_execution
 def chat(request: ChatRequest):
@@ -303,7 +357,9 @@ def chat(request: ChatRequest):
         entry["timestamp"] = datetime.now(timezone.utc).isoformat()
         content = entry.get("content")
         if isinstance(content, str) and len(content) > MAX_CHAT_EVENT_CONTENT:
-            entry["content"] = content[:MAX_CHAT_EVENT_CONTENT] + "\n[activity output truncated]"
+            entry["content"] = (
+                content[:MAX_CHAT_EVENT_CONTENT] + "\n[activity output truncated]"
+            )
             entry["truncated"] = True
         if len(events) < MAX_CHAT_EVENTS:
             events.append(entry)
@@ -320,7 +376,9 @@ def chat(request: ChatRequest):
             error_type=type(error).__name__,
             stack_trace="".join(traceback.format_tb(error.__traceback__)),
         )
-        raise HTTPException(status_code=500, detail="The agent failed while processing this request.") from error
+        raise HTTPException(
+            status_code=500, detail="The agent failed while processing this request."
+        ) from error
     return {
         "project_id": request.project_id,
         "status": "completed",

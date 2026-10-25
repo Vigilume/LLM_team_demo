@@ -29,6 +29,8 @@ _KNOWN_TOOLS = {
     "retrieve_text",
     "retrieve_images",
     "summarize_text",
+    "find_event_by_image",
+    "reference_event_photos"
 }
 
 

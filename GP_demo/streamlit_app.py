@@ -25,6 +25,8 @@ EVENT_REFERENCE_PHOTOS_DIR = Path(
     os.getenv("EVENT_REFERENCE_PHOTOS_DIR", str(APP_DIR / "source"))
 ).resolve()
 POLL_INTERVAL = max(0.5, float(os.getenv("VIGILUME_POLL_INTERVAL", "1")))
+FRAME_SEARCH_TIMEOUT = int(os.getenv("VIGILUME_FRAME_TIMEOUT", "120"))
+FRAME_MATCH_WARN_BELOW = float(os.getenv("FRAME_MATCH_WARN_BELOW", "0"))
 
 st.set_page_config(
     page_title="Vigilume",
@@ -330,6 +332,116 @@ def _render_images(photos: list[dict[str, str]]) -> None:
                 st.image(str(path), caption=caption, use_container_width=True)
 
 
+@log_execution
+def _search_frame(uploaded: Any) -> dict[str, Any]:
+    """Send an uploaded frame to the API and return the best match (top 1)."""
+    try:
+        response = requests.post(
+            f"{API_URL}/search/image",
+            files={
+                "file": (
+                    uploaded.name,
+                    uploaded.getvalue(),
+                    uploaded.type or "application/octet-stream",
+                )
+            },
+            data={"project_id": st.session_state.project_id, "limit": 1},
+            timeout=FRAME_SEARCH_TIMEOUT,
+        )
+        response.raise_for_status()
+        return response.json()
+    except requests.HTTPError as error:
+        try:
+            detail = error.response.json().get("detail", str(error))
+        except ValueError:
+            detail = str(error)
+        return {"error": str(detail)}
+    except requests.RequestException as error:
+        return {"error": f"Could not reach the agent API: {error}"}
+
+
+@log_execution
+def _render_frame_match(result: dict[str, Any], query_image: bytes | None) -> None:
+    if result.get("error"):
+        st.error(result["error"])
+        return
+    matches = result.get("matches") or []
+    if not matches:
+        st.warning("The image index is empty. Run index_uploads.py first.")
+        return
+
+    best = matches[0]
+    score = float(best.get("score", 0.0))
+    event = best.get("event")
+    filename = str(best.get("filename", ""))
+    retrieved_path = _safe_photo_path({"kind": "visual_search", "filename": filename})
+
+    left, right = st.columns(2)
+    with left:
+        st.markdown('<div class="section-label">Your frame</div>', unsafe_allow_html=True)
+        if query_image:
+            st.image(query_image, use_container_width=True)
+    with right:
+        st.markdown(
+            '<div class="section-label">Closest indexed frame</div>',
+            unsafe_allow_html=True,
+        )
+        if retrieved_path is not None:
+            st.image(
+                str(retrieved_path),
+                caption=f"{filename} · similarity {score:.3f}",
+                use_container_width=True,
+            )
+        else:
+            st.warning(f"Matched {filename}, but the file was not found in the uploads folder.")
+
+    if FRAME_MATCH_WARN_BELOW and score < FRAME_MATCH_WARN_BELOW:
+        st.info("Low similarity: treat this as a rough match only.")
+    if not isinstance(event, dict):
+        st.warning("The closest frame has no linked event record in events.json.")
+        return
+
+    st.markdown(f"#### Event {event.get('event_id', '')}")
+    fields = [
+        ("Type", "event_type"),
+        ("Start", "start_time"),
+        ("End", "end_time"),
+        ("Camera", "camera_id"),
+        ("Zone", "zone"),
+        ("Object", "object_type"),
+        ("Confidence", "confidence"),
+        ("After hours", "is_after_hours"),
+    ]
+    st.markdown(
+        "\n".join(
+            f"- **{label}:** {event.get(key) if event.get(key) is not None else '-'}"
+            for label, key in fields
+        )
+    )
+    if event.get("caption"):
+        st.markdown(f"> {event['caption']}")
+
+
+@log_execution
+def _render_frame_search() -> None:
+    with st.expander("Find event by frame", expanded=True):
+        uploaded = st.file_uploader(
+            "Upload a frame from an event",
+            type=["jpg", "jpeg", "jfif", "png", "gif", "webp"],
+            key="frame_uploader",
+        )
+        if uploaded is None:
+            st.session_state.pop("frame_result", None)
+            st.session_state.pop("frame_query_image", None)
+        elif st.button("Find event", key="frame_search_button"):
+            with st.spinner("Matching the frame against the image index..."):
+                st.session_state.frame_result = _search_frame(uploaded)
+                st.session_state.frame_query_image = uploaded.getvalue()
+        result = st.session_state.get("frame_result")
+        if result:
+            _render_frame_match(result, st.session_state.get("frame_query_image"))
+
+
 if "messages" not in st.session_state:
     st.session_state.messages = []
 if "project_id" not in st.session_state:
@@ -369,6 +481,7 @@ chat_column, activity_column = st.columns([1.35, 0.85], gap="large")
 latest_events: list[dict[str, Any]] = []
 
 with chat_column:
+    _render_frame_search()
     for message in st.session_state.messages:
         with st.chat_message(message["role"]):
             if message["role"] == "user":
@@ -507,4 +620,3 @@ if active_job:
             elif active_job.get("error"):
                 st.error(active_job["error"])
             st.rerun()
-

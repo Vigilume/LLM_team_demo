@@ -1,4 +1,5 @@
 """Qdrant storage with hybrid text (dense + keyword BM25) and SigLIP 2 image vectors."""
+
 import math
 import os
 import re
@@ -34,11 +35,54 @@ _EVENT_FILTER_FIELDS = {
 
 _TOKEN_RE = re.compile(r"[a-z0-9_]+")
 _STOPWORDS = {
-    "a", "an", "and", "any", "anyone", "are", "as", "at", "be", "been",
-    "by", "did", "do", "does", "for", "from", "had", "has", "have", "how",
-    "in", "into", "is", "it", "its", "of", "on", "or", "some", "someone",
-    "that", "the", "their", "them", "then", "there", "these", "they", "this",
-    "to", "was", "were", "what", "when", "where", "which", "who", "with",
+    "a",
+    "an",
+    "and",
+    "any",
+    "anyone",
+    "are",
+    "as",
+    "at",
+    "be",
+    "been",
+    "by",
+    "did",
+    "do",
+    "does",
+    "for",
+    "from",
+    "had",
+    "has",
+    "have",
+    "how",
+    "in",
+    "into",
+    "is",
+    "it",
+    "its",
+    "of",
+    "on",
+    "or",
+    "some",
+    "someone",
+    "that",
+    "the",
+    "their",
+    "them",
+    "then",
+    "there",
+    "these",
+    "they",
+    "this",
+    "to",
+    "was",
+    "were",
+    "what",
+    "when",
+    "where",
+    "which",
+    "who",
+    "with",
 }
 
 
@@ -91,19 +135,13 @@ class VectorDB:
         self.text_dimensions = int(
             os.getenv("OPENAI_TEXT_EMBEDDING_DIMENSIONS", "1536")
         )
-        self.image_dimensions = int(
-            os.getenv("SIGLIP2_EMBEDDING_DIMENSIONS", "768")
-        )
+        self.image_dimensions = int(os.getenv("SIGLIP2_EMBEDDING_DIMENSIONS", "768"))
         self.text_score_threshold = float(
             os.getenv("QDRANT_TEXT_SCORE_THRESHOLD", "0.35")
         )
         # Hybrid relevance gates (see _fuse_hybrid_text_results).
-        self.text_semantic_min = float(
-            os.getenv("QDRANT_TEXT_SEMANTIC_MIN", "0.65")
-        )
-        self.text_keyword_min = float(
-            os.getenv("QDRANT_TEXT_KEYWORD_MIN", "5.5")
-        )
+        self.text_semantic_min = float(os.getenv("QDRANT_TEXT_SEMANTIC_MIN", "0.65"))
+        self.text_keyword_min = float(os.getenv("QDRANT_TEXT_KEYWORD_MIN", "5.5"))
         self.text_rrf_k = float(os.getenv("QDRANT_TEXT_RRF_K", "60"))
         self.text_rrf_min = float(os.getenv("QDRANT_TEXT_RRF_MIN", "0"))
         self.image_score_threshold = float(
@@ -112,11 +150,15 @@ class VectorDB:
         self.siglip2_model_id = os.getenv(
             "SIGLIP2_MODEL", "google/siglip2-base-patch16-224"
         )
-        self.siglip2_cache_dir = Path(
-            os.getenv("SIGLIP2_CACHE_DIR")
-            or os.getenv("HF_HOME")
-            or str(Path.home() / ".cache" / "huggingface")
-        ).expanduser().resolve()
+        self.siglip2_cache_dir = (
+            Path(
+                os.getenv("SIGLIP2_CACHE_DIR")
+                or os.getenv("HF_HOME")
+                or str(Path.home() / ".cache" / "huggingface")
+            )
+            .expanduser()
+            .resolve()
+        )
         self.siglip2_cache_dir.mkdir(parents=True, exist_ok=True)
 
         self.qdrant_timeout = int(os.getenv("QDRANT_TIMEOUT", "60"))
@@ -140,8 +182,7 @@ class VectorDB:
             api_key=os.getenv("OPENAI_TEXT_EMBEDDING_API_KEY"),
             base_url=text_embedding_base_url,
             check_embedding_ctx_length=(
-                not text_embedding_base_url
-                or ":11434" not in text_embedding_base_url
+                not text_embedding_base_url or ":11434" not in text_embedding_base_url
             ),
         )
         self._siglip2_model = None
@@ -190,7 +231,9 @@ class VectorDB:
             if device == "auto":
                 if torch.cuda.is_available():
                     device = "cuda"
-                elif hasattr(torch.backends, "mps") and torch.backends.mps.is_available():
+                elif (
+                    hasattr(torch.backends, "mps") and torch.backends.mps.is_available()
+                ):
                     device = "mps"
                 else:
                     device = "cpu"
@@ -232,10 +275,7 @@ class VectorDB:
             padding="max_length",
             return_tensors="pt",
         )
-        inputs = {
-            key: value.to(self._siglip2_device)
-            for key, value in inputs.items()
-        }
+        inputs = {key: value.to(self._siglip2_device) for key, value in inputs.items()}
         with self._siglip2_torch.inference_mode():
             features = self._siglip2_model.get_text_features(**inputs)
         return self._siglip2_vector(features)
@@ -249,10 +289,7 @@ class VectorDB:
             image = ImageOps.exif_transpose(image).convert("RGB")
             inputs = self._siglip2_processor(images=image, return_tensors="pt")
 
-        inputs = {
-            key: value.to(self._siglip2_device)
-            for key, value in inputs.items()
-        }
+        inputs = {key: value.to(self._siglip2_device) for key, value in inputs.items()}
         with self._siglip2_torch.inference_mode():
             features = self._siglip2_model.get_image_features(**inputs)
         return self._siglip2_vector(features)
@@ -330,7 +367,9 @@ class VectorDB:
         if not path.is_file():
             raise ValueError("image_path must point to an existing image file")
 
-        identifier = point_id or str(uuid5(NAMESPACE_URL, f"{project_id}:{path.resolve()}"))
+        identifier = point_id or str(
+            uuid5(NAMESPACE_URL, f"{project_id}:{path.resolve()}")
+        )
         self._upsert(
             self.image_collection,
             identifier,
@@ -386,7 +425,9 @@ class VectorDB:
 
         vectors = self.text_embedding.embed_documents(captions)
         if len(vectors) != len(records):
-            raise ValueError("embedding service returned an unexpected number of vectors")
+            raise ValueError(
+                "embedding service returned an unexpected number of vectors"
+            )
 
         points = []
         identifiers = []
@@ -451,9 +492,7 @@ class VectorDB:
                     match=models.MatchValue(value=value),
                 )
             )
-        return models.Filter(
-            must=conditions
-        )
+        return models.Filter(must=conditions)
 
     @log_execution
     def _collections_for(self, kind: str | None) -> list[tuple[str, str]]:
@@ -612,11 +651,13 @@ class VectorDB:
         """
         rrf_k = self.text_rrf_k
         semantic_kept = [
-            hit for hit in semantic_hits
+            hit
+            for hit in semantic_hits
             if float(hit.get("score", 0.0)) >= self.text_semantic_min
         ]
         keyword_kept = [
-            hit for hit in keyword_hits
+            hit
+            for hit in keyword_hits
             if float(hit.get("keyword_score", hit.get("score", 0.0)))
             >= self.text_keyword_min
         ]
@@ -725,6 +766,32 @@ class VectorDB:
         )
         return results[:result_limit]
 
+    @traceable(name="qdrant.search_by_image")
+    @log_execution
+    def search_by_image(
+        self,
+        image_path: str | Path,
+        project_id: str = "default",
+        limit: int = 3,
+    ) -> list[dict[str, Any]]:
+        """Embed a query image and return the nearest indexed images."""
+        path = Path(image_path)
+        if not path.is_file():
+            raise ValueError("image_path must point to an existing image file")
+        response = self.client.query_points(
+            collection_name=self.image_collection,
+            query=self._embed_image(path),
+            query_filter=self._project_filter(project_id),
+            limit=max(1, min(int(limit), 20)),
+            with_payload=True,
+            timeout=self.qdrant_timeout,
+        )
+        return [
+            {"id": point.id, "score": point.score, **(point.payload or {})}
+            for point in response.points
+        ]
+
+
     @log_execution
     def _delete_from_collections(
         self,
@@ -766,3 +833,5 @@ def get_vector_db() -> VectorDB:
     if _instance is None:
         _instance = VectorDB()
     return _instance
+
+

@@ -290,6 +290,49 @@ def _event_start_date_coverage(events: list[dict[str, Any]]) -> dict[str, str] |
 
 
 @log_execution
+def match_frame_to_event(
+    image_path: str | Path,
+    project_id: str = "default",
+    limit: int = 3,
+) -> dict[str, Any]:
+    """Find the closest indexed frames and attach their event records from events.json.
+
+    The link between an indexed image and its event is the event's media_path:
+    the image's stored filename must equal the file name inside media_path.
+    """
+    hits = get_vector_db().search_by_image(
+        image_path, project_id=project_id, limit=limit
+    )
+    event_by_file: dict[str, dict[str, Any]] = {}
+    for event in _read_events_json():
+        media_path = event.get("media_path")
+        if isinstance(media_path, str) and media_path:
+            event_by_file.setdefault(Path(media_path).name.casefold(), event)
+
+    matches = []
+    for hit in hits:
+        filename = hit.get("filename")
+        event = (
+            event_by_file.get(Path(filename).name.casefold())
+            if isinstance(filename, str)
+            else None
+        )
+        matches.append(
+            {
+                "score": round(float(hit["score"]), 4),
+                "filename": filename,
+                "event": event,
+            }
+        )
+    logger.info(
+        "frame_event_match.completed",
+        hit_count=len(matches),
+        linked_event_count=sum(1 for item in matches if item["event"] is not None),
+    )
+    return {"matches": matches}
+
+
+@log_execution
 def build_tools(
     llm: BaseChatModel,
     project_id: str = "default",
@@ -723,6 +766,26 @@ def build_tools(
 
     @tool
     @log_execution
+    def find_event_by_image(image_path: str) -> str:
+        """Identify which event an uploaded frame belongs to.
+
+        Use only when the user message contains an image file path inside
+        query_frames/. Embeds the image, finds the closest indexed frames, and
+        returns each with a similarity score and its full event record from the
+        JSON database. Not for text descriptions; use retrieve_images for those.
+        """
+        frames_dir = Path(os.getenv("QUERY_FRAMES_DIR", "./query_frames")).resolve()
+        path = Path(image_path).resolve()
+        if frames_dir not in path.parents:
+            return "Image lookup is only allowed for files inside the query_frames folder."
+        try:
+            result = match_frame_to_event(path, project_id=project_id)
+        except ValueError as error:
+            return f"Image lookup failed: {error}"
+        return json.dumps(result, ensure_ascii=False, indent=2)
+
+    @tool
+    @log_execution
     def summarize_text(text: str) -> str:
         """Create a concise summary of the supplied text using the chat model."""
         response = summary_model.invoke(
@@ -738,5 +801,6 @@ def build_tools(
         retrieve_text,
         reference_event_photos,
         retrieve_images,
+        find_event_by_image,
         summarize_text,
     ]

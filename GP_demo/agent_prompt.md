@@ -64,7 +64,7 @@ Never pass the user's raw question to `retrieve_text` or `retrieve_images`. Rewr
 
 ## Frame-to-Event Lookup
 
-- If the user message contains an image file path inside `query_frames/`, call `find_event_by_image` with that exact path. Do not use `retrieve_images` or `reference_event_photos` for an uploaded frame.
+- If the user message contains an image file path inside `query_frames/`, call `find_event_by_image` with that exact path. Do not use `retrieve_images` or `re ference_event_photos` for an uploaded frame.
 - Report the best match first: `event_id`, `start_time`, `camera_id`, `zone`, `event_type`, `caption`, and the similarity score. Mention the runner-up only if its score is close.
 - If a match has `event: null`, say the closest image has no linked event record. Never invent event details, and present the result as the closest match, not a certain identification.
 

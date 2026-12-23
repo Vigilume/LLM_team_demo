@@ -1,4 +1,5 @@
 """LangGraph ReAct agent using Qwen through Ollama's OpenAI-compatible API."""
+
 import json
 import os
 import re
@@ -18,9 +19,9 @@ load_dotenv()
 AGENT_VERBOSE = os.getenv("AGENT_VERBOSE", "true").lower() in {"1", "true", "yes", "on"}
 AGENT_RECURSION_LIMIT = int(os.getenv("AGENT_RECURSION_LIMIT", "50"))
 OLLAMA_NUM_CTX = int(os.getenv("OLLAMA_NUM_CTX", "16384"))
-AGENT_PROMPT = Path(__file__).with_name("agent_prompt.md").read_text(
-    encoding="utf-8"
-).strip()
+AGENT_PROMPT = (
+    Path(__file__).with_name("agent_prompt.md").read_text(encoding="utf-8").strip()
+)
 _THINK_BLOCK_RE = re.compile(r"<think>(.*?)</think>", re.DOTALL)
 _TOOL_CALL_TAG_RE = re.compile(r"<tool_call>\s*(\{.*?\})\s*</tool_call>", re.DOTALL)
 _KNOWN_TOOLS = {
@@ -30,7 +31,7 @@ _KNOWN_TOOLS = {
     "retrieve_images",
     "summarize_text",
     "find_event_by_image",
-    "reference_event_photos"
+    "reference_event_photos",
 }
 
 
@@ -42,9 +43,7 @@ def _try_parse_raw_tool_call(text: str) -> tuple[dict[str, Any] | None, str]:
 
     tag_match = _TOOL_CALL_TAG_RE.search(stripped)
     candidate_json = tag_match.group(1) if tag_match else None
-    remaining_text = (
-        _TOOL_CALL_TAG_RE.sub("", stripped).strip() if tag_match else ""
-    )
+    remaining_text = _TOOL_CALL_TAG_RE.sub("", stripped).strip() if tag_match else ""
 
     if candidate_json is None:
         fence_match = re.search(
@@ -58,7 +57,7 @@ def _try_parse_raw_tool_call(text: str) -> tuple[dict[str, Any] | None, str]:
         elif stripped.startswith("{") and stripped.endswith("}"):
             candidate_json = stripped
         elif stripped.endswith("}"):
-            brace_idx = stripped.find('{')
+            brace_idx = stripped.find("{")
             while brace_idx != -1:
                 sub = stripped[brace_idx:]
                 if '"name"' in sub and ('"arguments"' in sub or '"parameters"' in sub):
@@ -69,7 +68,7 @@ def _try_parse_raw_tool_call(text: str) -> tuple[dict[str, Any] | None, str]:
                         break
                     except json.JSONDecodeError:
                         pass
-                brace_idx = stripped.find('{', brace_idx + 1)
+                brace_idx = stripped.find("{", brace_idx + 1)
 
     if not candidate_json:
         return None, text
@@ -222,6 +221,8 @@ def run_agent(
     """Run the agent and print reasoning, tool calls, results, and final answer."""
     scoped_agent = _build_agent(project_id, event_callback=event_callback)
     final_content = ""
+    retrieved_ids: list[str] = []
+    photo_tool_called = False
     for update in scoped_agent.stream(
         {"messages": [{"role": "user", "content": message}]},
         config={"recursion_limit": AGENT_RECURSION_LIMIT},
@@ -233,7 +234,9 @@ def run_agent(
                 tool_calls = getattr(item, "tool_calls", []) or []
 
                 if item_type == "ai":
-                    reasoning, cleaned_content = _extract_reasoning_and_clean_content(item)
+                    reasoning, cleaned_content = _extract_reasoning_and_clean_content(
+                        item
+                    )
                     if reasoning:
                         print(f"\n[reasoning: {node_name}] {reasoning}", flush=True)
                         if event_callback is not None:
@@ -255,7 +258,12 @@ def run_agent(
                             )
 
                 for call in tool_calls:
-                    print(f"\n[tool call: {call.get('name')}] {call.get('args')}", flush=True)
+                    if call.get("name") == "reference_event_photos":
+                        photo_tool_called = True
+                    print(
+                        f"\n[tool call: {call.get('name')}] {call.get('args')}",
+                        flush=True,
+                    )
                     if event_callback is not None:
                         event_callback(
                             {
@@ -266,6 +274,10 @@ def run_agent(
                         )
                 if item_type == "tool":
                     print(f"[tool result: {item.name}] {item.content}", flush=True)
+                    if item.name in {"search_db", "retrieve_text"}:
+                        retrieved_ids.extend(
+                            re.findall(r'"event_id":\s*"([^"]+)"', str(item.content))
+                        )
                     if event_callback is not None:
                         event_callback(
                             {
@@ -277,6 +289,44 @@ def run_agent(
                 elif item_type == "ai" and not tool_calls:
                     _, final_content = _extract_reasoning_and_clean_content(item)
                     print(f"\n[assistant: {node_name}] {final_content}", flush=True)
+
+    # The small model often skips reference_event_photos, so look the photos up
+    # here in code: any retrieved event that has a stamped photo gets attached.
+    if retrieved_ids and not photo_tool_called:
+        ids = list(dict.fromkeys(retrieved_ids))[:10]
+        photo_tool = next(
+            (
+                t
+                for t in build_tools(
+                    llm, project_id=project_id, summary_llm=summary_llm
+                )
+                if t.name == "reference_event_photos"
+            ),
+            None,
+        )
+        if photo_tool is not None:
+            try:
+                found = json.loads(photo_tool.invoke({"event_ids": ids}))
+            except (json.JSONDecodeError, TypeError):
+                found = []
+            if isinstance(found, list) and found:
+                photos_json = json.dumps(found[:3], ensure_ascii=False)
+                print(f"[auto photo lookup] {photos_json}", flush=True)
+                if event_callback is not None:
+                    event_callback(
+                        {
+                            "type": "tool_call",
+                            "name": "reference_event_photos",
+                            "arguments": {"event_ids": ids},
+                        }
+                    )
+                    event_callback(
+                        {
+                            "type": "tool_result",
+                            "name": "reference_event_photos",
+                            "content": photos_json,
+                        }
+                    )
     return final_content
 
 

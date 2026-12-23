@@ -1,4 +1,5 @@
 """Attach event ID references to the demo photos in source/."""
+
 import argparse
 import json
 from pathlib import Path
@@ -18,6 +19,9 @@ EVENT_BY_FILENAME = {
     "Gemini_Generated_Image_r9rkdgr9rkdgr9rk (2).jfif": "evt_000263",
     "Gemini_Generated_Image_r9rkdgr9rkdgr9rk (3).jfif": "evt_000175",
     "Gemini_Generated_Image_r9rkdgr9rkdgr9rk (4).jfif": "evt_000365",
+    "mvp-02_abandoned_object.jpg": "mvp-02-abandoned-obj_seg2",
+    "mvp-09_fight.jpg": "mvp-09-fight_seg1",
+    "mvp-03_fall.jpg": "mvp-03-fall-1_seg3",
 }
 JPEG_COMMENT_PREFIX = b"GP_DEMO_EVENT_REFERENCE\n"
 LEGACY_COMMENT_PREFIX = b"GP_DEMO_EVENT_METADATA\n"
@@ -83,7 +87,7 @@ def read_event_reference(path: str | Path) -> str | None:
             continue
         if offset + 2 > len(content):
             break
-        segment_length = int.from_bytes(content[offset:offset + 2], "big")
+        segment_length = int.from_bytes(content[offset : offset + 2], "big")
         payload_start = offset + 2
         segment_end = offset + segment_length
         if segment_end > len(content) or segment_length < 2:
@@ -91,8 +95,12 @@ def read_event_reference(path: str | Path) -> str | None:
         if marker == 0xFE:
             payload = content[payload_start:segment_end]
             if payload.startswith(JPEG_COMMENT_PREFIX):
-                metadata = json.loads(payload[len(JPEG_COMMENT_PREFIX):].decode("utf-8"))
-                event_id = metadata.get("event_id") if isinstance(metadata, dict) else None
+                metadata = json.loads(
+                    payload[len(JPEG_COMMENT_PREFIX) :].decode("utf-8")
+                )
+                event_id = (
+                    metadata.get("event_id") if isinstance(metadata, dict) else None
+                )
                 return event_id if isinstance(event_id, str) else None
         offset = segment_end
     return None
@@ -109,10 +117,14 @@ def attach_event_metadata(
 
     with Path(events_path).open(encoding="utf-8") as event_file:
         events: Any = json.load(event_file)
-    if not isinstance(events, list) or any(not isinstance(event, dict) for event in events):
+    if not isinstance(events, list) or any(
+        not isinstance(event, dict) for event in events
+    ):
         raise ValueError("events file must contain a JSON array of event objects")
     known_event_ids = {
-        event.get("event_id") for event in events if isinstance(event.get("event_id"), str)
+        event.get("event_id")
+        for event in events
+        if isinstance(event.get("event_id"), str)
     }
 
     photos = sorted(path for path in source.iterdir() if path.is_file())
@@ -140,13 +152,19 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source_dir", nargs="?", default="source")
     parser.add_argument("--events", default="events.json")
-    parser.add_argument("--list", action="store_true", help="Read event references without changing photos")
+    parser.add_argument(
+        "--list",
+        action="store_true",
+        help="Read event references without changing photos",
+    )
     args = parser.parse_args()
 
     if args.list:
         for photo in sorted(Path(args.source_dir).iterdir()):
             if photo.is_file():
-                print(f"{photo.name}: {read_event_reference(photo) or 'no event reference'}")
+                print(
+                    f"{photo.name}: {read_event_reference(photo) or 'no event reference'}"
+                )
         return
 
     for item in attach_event_metadata(args.source_dir, args.events):

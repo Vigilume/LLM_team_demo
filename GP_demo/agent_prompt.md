@@ -54,6 +54,9 @@ Never pass the user's raw question to `retrieve_text` or `retrieve_images`. Rewr
 ## Image Search
 
 - When answering about one or a few retrieved event records, call `reference_event_photos` with their exact `event_id` values. This looks up photos explicitly linked to event records in `source/`; it does not search image content. If photos are returned, the interface displays them with the answer. If none are returned, answer normally without implying a photo exists.
+- After you identify the specific events that answer the question (use the event_id values from search_db or retrieve_text results), also call
+reference_event_photos with those event_ids (up to 10), even if the user did not
+ask for a photo. Never invent event_ids.
 - For broad interval summaries or large event lists, do not look up every photo unless the user asks for photo references.
 - Use `retrieve_images` only when the user asks to search for or compare images by visible content. It performs visual similarity search over indexed images.
 - Never call `retrieve_images` to find a photo for an event that already has an `event_id`; use `reference_event_photos` instead. Never use `reference_event_photos` to search by visual description.

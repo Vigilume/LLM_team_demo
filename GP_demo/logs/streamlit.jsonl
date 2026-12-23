@@ -3239,3 +3239,514 @@
 {"event": "function.started", "function": "_escape_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-24T06:33:56.101859Z"}
 {"duration_ms": 0.248, "event": "function.completed", "function": "_escape_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-24T06:33:56.102099Z"}
 {"duration_ms": 5.155, "event": "function.completed", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-24T06:33:56.102574Z"}
+{"backup_count": 5, "event": "logging.configured", "level": "info", "log_file": "C:\\Desktop\\desktop\\GP\\LLM_Section_demo\\GP_demo\\logs\\streamlit.jsonl", "log_level": "INFO", "logger": "logging_config", "rotation_bytes": 10485760, "timestamp": "2026-10-25T05:54:31.104229Z"}
+{"event": "function.started", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T05:54:34.435656Z"}
+{"duration_ms": 2.744, "event": "function.completed", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T05:54:34.438342Z"}
+{"event": "function.started", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T05:54:34.439468Z"}
+{"duration_ms": 2.832, "event": "function.completed", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T05:54:34.442263Z"}
+{"event": "function.started", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T05:54:55.248493Z"}
+{"duration_ms": 1.377, "event": "function.completed", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T05:54:55.249827Z"}
+{"event": "function.started", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T05:54:55.250789Z"}
+{"duration_ms": 2.482, "event": "function.completed", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T05:54:55.253246Z"}
+{"event": "::1:62747 - \"GET /static/js/axios.BMCjfgfu.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T05:55:21.026038Z"}
+{"event": "::1:62747 - \"PUT /_stcore/upload_file/47351f12-8664-4e01-86a6-293370eb5041/95a30d49-137e-41f1-b036-3854fdbb0b77 HTTP/1.1\" 204", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T05:55:21.076125Z"}
+{"event": "function.started", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T05:55:24.106355Z"}
+{"duration_ms": 11.685, "event": "function.completed", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T05:55:24.118038Z"}
+{"event": "function.started", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T05:55:24.128155Z"}
+{"duration_ms": 16.994, "event": "function.completed", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T05:55:24.145110Z"}
+{"event": "function.started", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T05:55:28.555409Z"}
+{"event": "function.started", "function": "_search_frame", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T05:55:28.584557Z"}
+{"event": "::1:53390 - \"GET /static/js/Spinner.7kXufiqR.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T05:55:29.101204Z"}
+{"duration_ms": 4110.672, "event": "function.completed", "function": "_search_frame", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T05:55:32.695188Z"}
+{"event": "function.started", "function": "_render_frame_match", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T05:55:32.696374Z"}
+{"duration_ms": 1.121, "event": "function.completed", "function": "_render_frame_match", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T05:55:32.697466Z"}
+{"duration_ms": 4143.181, "event": "function.completed", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T05:55:32.698546Z"}
+{"event": "function.started", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T05:55:32.699487Z"}
+{"duration_ms": 1.776, "event": "function.completed", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T05:55:32.701227Z"}
+{"event": "::1:65422 - \"GET / HTTP/1.1\" 304", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T05:56:54.239023Z"}
+{"event": "::1:65422 - \"GET /_stcore/health HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T05:56:54.288705Z"}
+{"event": "::1:55522 - \"GET /_stcore/host-config HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T05:56:54.289709Z"}
+{"event": "::1:61677 - \"WebSocket /_stcore/stream\" [accepted]", "level": "info", "logger": "uvicorn.error", "timestamp": "2026-10-25T05:56:54.338748Z"}
+{"event": "connection open", "level": "info", "logger": "uvicorn.error", "timestamp": "2026-10-25T05:56:54.339140Z"}
+{"event": "function.started", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T05:56:55.976518Z"}
+{"duration_ms": 2.613, "event": "function.completed", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T05:56:55.979081Z"}
+{"event": "function.started", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T05:56:55.985108Z"}
+{"duration_ms": 15.86, "event": "function.completed", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T05:56:56.000953Z"}
+{"event": "::1:60121 - \"PUT /_stcore/upload_file/84befe5d-1393-48e7-b578-7413cd0164c5/c8d98a7f-92ff-4823-a986-c43d62981a1a HTTP/1.1\" 204", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T05:57:00.421011Z"}
+{"event": "function.started", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T05:57:01.944438Z"}
+{"duration_ms": 2.326, "event": "function.completed", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T05:57:01.946606Z"}
+{"event": "function.started", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T05:57:01.947726Z"}
+{"duration_ms": 2.683, "event": "function.completed", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T05:57:01.950358Z"}
+{"event": "function.started", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T05:57:04.789802Z"}
+{"event": "function.started", "function": "_search_frame", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T05:57:04.793765Z"}
+{"duration_ms": 21020.689, "event": "function.completed", "function": "_search_frame", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T05:57:25.814421Z"}
+{"event": "function.started", "function": "_render_frame_match", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T05:57:25.815180Z"}
+{"event": "function.started", "function": "_safe_photo_path", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T05:57:25.815989Z"}
+{"duration_ms": 1.535, "event": "function.completed", "function": "_safe_photo_path", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T05:57:25.817519Z"}
+{"duration_ms": 217.687, "event": "function.completed", "function": "_render_frame_match", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T05:57:26.032842Z"}
+{"duration_ms": 21243.474, "event": "function.completed", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T05:57:26.033256Z"}
+{"event": "function.started", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T05:57:26.033770Z"}
+{"duration_ms": 1.17, "event": "function.completed", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T05:57:26.034926Z"}
+{"event": "::1:54258 - \"GET /static/js/ImageList.C74YyQWo.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T05:57:26.769056Z"}
+{"event": "::1:57247 - \"GET /static/js/withFullScreenWrapper.4cHUkpo2.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T05:57:26.769905Z"}
+{"event": "::1:57247 - \"GET /static/js/remark-emoji.B0mKIVIF.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T05:57:26.797573Z"}
+{"event": "::1:54258 - \"GET /static/js/lib.Dd69Svmo.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T05:57:26.799502Z"}
+{"event": "::1:60741 - \"GET /media/415a8eee29476f5d5bff13c56366803a.jpg HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T05:57:26.821793Z"}
+{"event": "::1:54394 - \"DELETE /_stcore/upload_file/84befe5d-1393-48e7-b578-7413cd0164c5/c8d98a7f-92ff-4823-a986-c43d62981a1a HTTP/1.1\" 204", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T05:57:45.128293Z"}
+{"event": "::1:54394 - \"GET / HTTP/1.1\" 304", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T05:57:46.219045Z"}
+{"event": "::1:54394 - \"GET /_stcore/health HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T05:57:46.263811Z"}
+{"event": "::1:62409 - \"GET /_stcore/host-config HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T05:57:46.264643Z"}
+{"event": "::1:59477 - \"WebSocket /_stcore/stream\" [accepted]", "level": "info", "logger": "uvicorn.error", "timestamp": "2026-10-25T05:57:46.275932Z"}
+{"event": "connection open", "level": "info", "logger": "uvicorn.error", "timestamp": "2026-10-25T05:57:46.276312Z"}
+{"event": "function.started", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T05:57:47.834472Z"}
+{"duration_ms": 1.46, "event": "function.completed", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T05:57:47.835910Z"}
+{"event": "function.started", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T05:57:47.836733Z"}
+{"duration_ms": 1.593, "event": "function.completed", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T05:57:47.838291Z"}
+{"event": "::1:59575 - \"GET /_stcore/health HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:27:22.586973Z"}
+{"event": "::1:62679 - \"GET /_stcore/host-config HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:27:22.588385Z"}
+{"event": "::1:54962 - \"WebSocket /_stcore/stream\" [accepted]", "level": "info", "logger": "uvicorn.error", "timestamp": "2026-10-25T06:27:22.623920Z"}
+{"event": "connection open", "level": "info", "logger": "uvicorn.error", "timestamp": "2026-10-25T06:27:22.624346Z"}
+{"event": "::1:63097 - \"PUT /_stcore/upload_file/023850f6-38f1-4b04-baae-61d379f8a8fa/22678451-8da0-42c8-96ab-701aca36f6b3 HTTP/1.1\" 204", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:29:41.689024Z"}
+{"event": "function.started", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:29:43.284423Z"}
+{"duration_ms": 2.338, "event": "function.completed", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:29:43.286737Z"}
+{"event": "function.started", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:29:43.287409Z"}
+{"duration_ms": 1.189, "event": "function.completed", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:29:43.288555Z"}
+{"event": "function.started", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:30:20.774130Z"}
+{"event": "function.started", "function": "_search_frame", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:30:20.778086Z"}
+{"duration_ms": 2416.052, "event": "function.completed", "function": "_search_frame", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:30:23.194126Z"}
+{"event": "function.started", "function": "_render_frame_match", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:30:23.194789Z"}
+{"event": "function.started", "function": "_safe_photo_path", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:30:23.195064Z"}
+{"duration_ms": 1.758, "event": "function.completed", "function": "_safe_photo_path", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:30:23.196829Z"}
+{"event": "::1:64058 - \"GET /media/c48a5f00c39f335bca31c42fa125425d.png HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:30:23.453279Z"}
+{"duration_ms": 447.672, "event": "function.completed", "function": "_render_frame_match", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:30:23.642447Z"}
+{"duration_ms": 2868.845, "event": "function.completed", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:30:23.642916Z"}
+{"event": "function.started", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:30:23.643447Z"}
+{"duration_ms": 0.986, "event": "function.completed", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:30:23.644411Z"}
+{"event": "::1:55896 - \"GET / HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.049202Z"}
+{"event": "::1:55896 - \"GET /static/media/SourceSansVF-Upright.ttf.BsWL4Kly.woff2 HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.132464Z"}
+{"event": "::1:62001 - \"GET /static/js/index.Dlja0TUX.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.133584Z"}
+{"event": "::1:55483 - \"GET /static/js/rolldown-runtime.C0FnF6B9.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.134428Z"}
+{"event": "::1:53656 - \"GET /static/css/index.DzL0gylu.css HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.161209Z"}
+{"event": "::1:63495 - \"GET /static/js/emotion-styled.browser.esm.BlkDsJXZ.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.162773Z"}
+{"event": "::1:49909 - \"GET /static/js/emotion-is-prop-valid.esm.CuYlOKOk.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.165998Z"}
+{"event": "::1:55483 - \"GET /static/js/loglevel.isY9rJjs.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.184735Z"}
+{"event": "::1:53656 - \"GET /static/js/react-dom.CbzydqoA.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.189255Z"}
+{"event": "::1:55896 - \"GET /static/js/emotion-react.browser.esm.BYrexG3N.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.204371Z"}
+{"event": "::1:55896 - \"GET /static/js/protobuf.B-gz2osh.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.211117Z"}
+{"event": "::1:49909 - \"GET /static/js/opacities.BBavuN52.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.224402Z"}
+{"event": "::1:55483 - \"GET /static/js/types.cZoyy9Y-.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.233553Z"}
+{"event": "::1:55483 - \"GET /static/js/isSymbol.CmW3dkoN.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.239706Z"}
+{"event": "::1:55483 - \"GET /static/js/toString.tRXNBxtF.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.246917Z"}
+{"event": "::1:55483 - \"GET /static/js/isArrayLike.Crw2F5li.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.253281Z"}
+{"event": "::1:55483 - \"GET /static/js/_isIterateeCall.BUStsXAd.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.260482Z"}
+{"event": "::1:49909 - \"GET /static/js/isArrayLikeObject.B3Zf3PTL.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.263619Z"}
+{"event": "::1:55483 - \"GET /static/js/merge.Dv47mehx.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.268318Z"}
+{"event": "::1:55483 - \"GET /static/js/_baseFlatten.IOj0lc7G.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.274973Z"}
+{"event": "::1:55483 - \"GET /static/js/last.DfjdtCRp.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.283417Z"}
+{"event": "::1:55483 - \"GET /static/js/utils.4-V1Nt9d.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.295571Z"}
+{"event": "::1:53656 - \"GET /static/js/UriUtil.Buqblitv.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.299334Z"}
+{"event": "::1:49909 - \"GET /static/js/useCrossOriginAttribute.CohH4OEQ.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.367830Z"}
+{"event": "::1:63495 - \"GET /static/js/useEmotionTheme.5peYXGK6.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.375807Z"}
+{"event": "::1:55483 - \"GET /static/js/styled-components.BdEMXxou.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.383900Z"}
+{"event": "::1:49909 - \"GET /static/js/useFloatingOverlay.BgVSLB_x.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.389262Z"}
+{"event": "::1:53656 - \"GET /static/js/Tooltip.pZ0H0kkf.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.390599Z"}
+{"event": "::1:62001 - \"GET /static/js/lib.DaUKNU-6.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.394613Z"}
+{"event": "::1:62001 - \"GET /static/js/lib.B_BqPfc4.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.401931Z"}
+{"event": "::1:63495 - \"GET /static/js/lib.CMmWlZtt.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.405490Z"}
+{"event": "::1:62001 - \"GET /static/js/space-separated-tokens.BqhiSyze.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.407624Z"}
+{"event": "::1:63495 - \"GET /static/js/ErrorElement.B3JXfGpT.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.418020Z"}
+{"event": "::1:63495 - \"GET /static/js/preload-helper.BaNbYf_w.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.432312Z"}
+{"event": "::1:53656 - \"GET /static/js/StreamlitMarkdown.Bazu52t_.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.432842Z"}
+{"event": "::1:63495 - \"GET /static/js/_baseIsEqual.sdZCjgvS.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.439942Z"}
+{"event": "::1:62001 - \"GET /static/js/_baseProperty.BV6HSwpm.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.446906Z"}
+{"event": "::1:49909 - \"GET /static/js/_baseEach.PLhpSRgM.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.450165Z"}
+{"event": "::1:55483 - \"GET /static/js/utils.DUTo-bFv.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.453745Z"}
+{"event": "::1:62001 - \"GET /static/js/FlexContext.BVLhnEIa.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.457279Z"}
+{"event": "::1:49909 - \"GET /static/js/Icon.BjxRA3oA.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.458369Z"}
+{"event": "::1:55483 - \"GET /static/js/DynamicIcon.CpHr1HJ2.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.463083Z"}
+{"event": "::1:62001 - \"GET /static/js/useDescription.C7H7s2zg.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.466419Z"}
+{"event": "::1:49909 - \"GET /static/js/Text.BGYNDAPw.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.467383Z"}
+{"event": "::1:55483 - \"GET /static/js/shim.BbyJgaa_.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.470703Z"}
+{"event": "::1:49909 - \"GET /static/js/useCollection.CioWCs5V.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.475872Z"}
+{"event": "::1:62001 - \"GET /static/js/useLabel.CMDB9Bko.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.476322Z"}
+{"event": "::1:55483 - \"GET /static/js/LiveAnnouncer.CJitgdIC.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.479568Z"}
+{"event": "::1:62001 - \"GET /static/js/NumberFormatter.CHYrjPj-.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.483114Z"}
+{"event": "::1:55483 - \"GET /static/js/useNumberFormatter.CF9pVEB6.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.486346Z"}
+{"event": "::1:62001 - \"GET /static/js/ProgressBar.DD0W8Jz8.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.489748Z"}
+{"event": "::1:63495 - \"GET /static/js/BaseButton.OzdXpw_T.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.492119Z"}
+{"event": "::1:62001 - \"GET /static/js/FormClearHelper.Bf_L1jWh.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.496890Z"}
+{"event": "::1:63495 - \"GET /static/js/useTimeout.DgWF0Nme.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.500335Z"}
+{"event": "::1:62001 - \"GET /static/js/useResizeObserver.3kyCQ1g6.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.505081Z"}
+{"event": "::1:63495 - \"GET /static/js/index.esm.B2Ayivoz.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.507864Z"}
+{"event": "::1:62001 - \"GET /static/js/Check.esm.C0_5iXfI.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.512459Z"}
+{"event": "::1:63495 - \"GET /static/js/Toolbar.BIGxuHA9.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.515197Z"}
+{"event": "::1:55483 - \"GET /static/js/ContentCopy.esm.BgWmYHP7.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.516125Z"}
+{"event": "::1:62001 - \"GET /static/js/useCopyToClipboard.CV8qDB_k.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.519290Z"}
+{"event": "::1:55483 - \"GET /static/js/useRequiredContext.DBsQavvD.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.522526Z"}
+{"event": "::1:53656 - \"GET /favicon.png HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.829069Z"}
+{"event": "::1:53656 - \"GET /_stcore/health HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.854430Z"}
+{"event": "::1:55896 - \"GET /_stcore/host-config HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.855243Z"}
+{"event": "::1:51259 - \"WebSocket /_stcore/stream\" [accepted]", "level": "info", "logger": "uvicorn.error", "timestamp": "2026-10-25T06:31:30.878874Z"}
+{"event": "connection open", "level": "info", "logger": "uvicorn.error", "timestamp": "2026-10-25T06:31:30.879141Z"}
+{"event": "::1:55896 - \"GET /static/js/rehype-raw.C0zIPPaY.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.944473Z"}
+{"event": "::1:53656 - \"GET /static/js/hastscript.HMW3Cnwp.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.944844Z"}
+{"event": "::1:55483 - \"GET /static/js/web-namespaces.BxZ_GhEx.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:30.945485Z"}
+{"event": "function.started", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:31:32.418806Z"}
+{"duration_ms": 0.773, "event": "function.completed", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:31:32.419552Z"}
+{"event": "function.started", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:31:32.420092Z"}
+{"duration_ms": 1.263, "event": "function.completed", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:31:32.421336Z"}
+{"event": "::1:55896 - \"GET /static/js/Button.BNvfR8OZ.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:33.148198Z"}
+{"event": "::1:55896 - \"GET /static/media/MaterialSymbols-Rounded.D_GK7ERd.woff2 HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:33.174465Z"}
+{"event": "::1:53656 - \"GET /static/js/zip.DLtjLZjW.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:33.198603Z"}
+{"event": "::1:55896 - \"GET /static/js/FileUploader.vbu43EpS.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:33.199314Z"}
+{"event": "::1:55483 - \"GET /static/js/unzip.BaBcYNJz.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:33.200358Z"}
+{"event": "::1:63495 - \"GET /static/js/TableChart.esm.CZMxyiKe.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:33.205749Z"}
+{"event": "::1:62001 - \"GET /static/js/utils.CoIY7z1V.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:33.206146Z"}
+{"event": "::1:49909 - \"GET /static/js/ErrorOutline.esm.CS4C5u_b.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:33.208107Z"}
+{"event": "::1:53656 - \"GET /static/js/Cancel.esm.DeTJ68K0.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:33.210871Z"}
+{"event": "::1:55483 - \"GET /static/js/UploadFileInfo.WAP1L8Dh.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:33.216365Z"}
+{"event": "::1:49909 - \"GET /static/js/styled-components.JuRIuEWs.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:33.229310Z"}
+{"event": "::1:63495 - \"GET /static/js/WidgetLabel.DZjDVnAx.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:33.236582Z"}
+{"event": "::1:53656 - \"GET /static/js/WidgetLabelHelpIcon.BgW9s-G5.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:33.243895Z"}
+{"event": "::1:55896 - \"GET /static/js/ChatInput.DkuqVMIK.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:33.254997Z"}
+{"event": "::1:49909 - \"GET /static/js/useWaveformController.ClXnfk0m.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:33.260227Z"}
+{"event": "::1:55483 - \"GET /static/js/InputInstructions.DhFz6BY9.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:33.270403Z"}
+{"event": "::1:53656 - \"GET /static/js/useTextInputAutoExpand.bb8b_LpZ.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:33.271274Z"}
+{"event": "::1:63495 - \"GET /static/js/inputUtils.CD44xxT-.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:33.277607Z"}
+{"event": "::1:55896 - \"GET /static/js/record.esm.DQrSs0W3.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:33.323695Z"}
+{"event": "::1:49909 - \"GET /static/js/wavesurfer.esm.CICR1yXq.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:33.324541Z"}
+{"event": "::ffff:192.168.1.13:54588 - \"GET / HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:34.689831Z"}
+{"event": "::ffff:192.168.1.13:54588 - \"GET /static/media/SourceSansVF-Upright.ttf.BsWL4Kly.woff2 HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:34.743802Z"}
+{"event": "::ffff:192.168.1.13:65166 - \"GET /static/js/index.Dlja0TUX.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:34.745456Z"}
+{"event": "::ffff:192.168.1.13:61336 - \"GET /static/js/emotion-is-prop-valid.esm.CuYlOKOk.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:34.754774Z"}
+{"event": "::ffff:192.168.1.13:50931 - \"GET /static/js/rolldown-runtime.C0FnF6B9.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:34.759728Z"}
+{"event": "::ffff:192.168.1.13:55040 - \"GET /static/js/loglevel.isY9rJjs.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:34.761789Z"}
+{"event": "::ffff:192.168.1.13:53351 - \"GET /static/js/emotion-styled.browser.esm.BlkDsJXZ.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:34.763223Z"}
+{"event": "::ffff:192.168.1.13:61336 - \"GET /static/js/react-dom.CbzydqoA.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:34.786432Z"}
+{"event": "::ffff:192.168.1.13:50931 - \"GET /static/js/emotion-react.browser.esm.BYrexG3N.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:34.787285Z"}
+{"event": "::ffff:192.168.1.13:55040 - \"GET /static/css/index.DzL0gylu.css HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:34.787993Z"}
+{"event": "::ffff:192.168.1.13:54588 - \"GET /static/js/protobuf.B-gz2osh.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:34.789609Z"}
+{"event": "::ffff:192.168.1.13:53351 - \"GET /static/js/opacities.BBavuN52.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:34.792331Z"}
+{"event": "::ffff:192.168.1.13:65166 - \"GET /static/js/types.cZoyy9Y-.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:34.799453Z"}
+{"event": "::ffff:192.168.1.13:55040 - \"GET /static/js/isArrayLike.Crw2F5li.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:34.810489Z"}
+{"event": "::ffff:192.168.1.13:50931 - \"GET /static/js/isSymbol.CmW3dkoN.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:34.814317Z"}
+{"event": "::ffff:192.168.1.13:53351 - \"GET /static/js/toString.tRXNBxtF.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:34.815620Z"}
+{"event": "::ffff:192.168.1.13:65166 - \"GET /static/js/isArrayLikeObject.B3Zf3PTL.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:34.828766Z"}
+{"event": "::ffff:192.168.1.13:61336 - \"GET /static/js/_isIterateeCall.BUStsXAd.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:34.829409Z"}
+{"event": "::ffff:192.168.1.13:55040 - \"GET /static/js/merge.Dv47mehx.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:34.833456Z"}
+{"event": "::ffff:192.168.1.13:50931 - \"GET /static/js/_baseFlatten.IOj0lc7G.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:34.837425Z"}
+{"event": "::ffff:192.168.1.13:53351 - \"GET /static/js/last.DfjdtCRp.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:34.838696Z"}
+{"event": "::ffff:192.168.1.13:61336 - \"GET /static/js/utils.4-V1Nt9d.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:34.843404Z"}
+{"event": "::ffff:192.168.1.13:65166 - \"GET /static/js/UriUtil.Buqblitv.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:34.844318Z"}
+{"event": "::ffff:192.168.1.13:55040 - \"GET /static/js/useCrossOriginAttribute.CohH4OEQ.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:34.848940Z"}
+{"event": "::ffff:192.168.1.13:50931 - \"GET /static/js/useEmotionTheme.5peYXGK6.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:34.861398Z"}
+{"event": "::ffff:192.168.1.13:53351 - \"GET /static/js/styled-components.BdEMXxou.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:34.864216Z"}
+{"event": "::ffff:192.168.1.13:61336 - \"GET /static/js/useFloatingOverlay.BgVSLB_x.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:34.867938Z"}
+{"event": "::ffff:192.168.1.13:65166 - \"GET /static/js/Tooltip.pZ0H0kkf.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:34.869470Z"}
+{"event": "::ffff:192.168.1.13:54588 - \"GET /static/js/lib.DaUKNU-6.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:34.871811Z"}
+{"event": "::ffff:192.168.1.13:55040 - \"GET /static/js/lib.B_BqPfc4.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:34.880484Z"}
+{"event": "::ffff:192.168.1.13:50931 - \"GET /static/js/lib.CMmWlZtt.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:34.883350Z"}
+{"event": "::ffff:192.168.1.13:61336 - \"GET /static/js/space-separated-tokens.BqhiSyze.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:34.890834Z"}
+{"event": "::ffff:192.168.1.13:65166 - \"GET /static/js/ErrorElement.B3JXfGpT.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:34.892593Z"}
+{"event": "::ffff:192.168.1.13:53351 - \"GET /static/js/preload-helper.BaNbYf_w.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:34.894242Z"}
+{"event": "::ffff:192.168.1.13:55040 - \"GET /static/js/_baseIsEqual.sdZCjgvS.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:34.897205Z"}
+{"event": "::ffff:192.168.1.13:54588 - \"GET /static/js/StreamlitMarkdown.Bazu52t_.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:34.898502Z"}
+{"event": "::ffff:192.168.1.13:50931 - \"GET /static/js/_baseProperty.BV6HSwpm.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:34.900428Z"}
+{"event": "::ffff:192.168.1.13:61336 - \"GET /static/js/_baseEach.PLhpSRgM.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:34.903826Z"}
+{"event": "::ffff:192.168.1.13:53351 - \"GET /static/js/FlexContext.BVLhnEIa.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:34.907966Z"}
+{"event": "::ffff:192.168.1.13:65166 - \"GET /static/js/utils.DUTo-bFv.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:34.909181Z"}
+{"event": "::ffff:192.168.1.13:55040 - \"GET /static/js/Icon.BjxRA3oA.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:34.912986Z"}
+{"event": "::ffff:192.168.1.13:50931 - \"GET /static/js/DynamicIcon.CpHr1HJ2.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:34.923182Z"}
+{"event": "::ffff:192.168.1.13:61336 - \"GET /static/js/useDescription.C7H7s2zg.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:34.929542Z"}
+{"event": "::ffff:192.168.1.13:53351 - \"GET /static/js/shim.BbyJgaa_.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:34.931238Z"}
+{"event": "::ffff:192.168.1.13:65166 - \"GET /static/js/Text.BGYNDAPw.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:34.931854Z"}
+{"event": "::ffff:192.168.1.13:55040 - \"GET /static/js/useLabel.CMDB9Bko.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:34.935795Z"}
+{"event": "::ffff:192.168.1.13:54588 - \"GET /static/js/useCollection.CioWCs5V.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:34.938652Z"}
+{"event": "::ffff:192.168.1.13:50931 - \"GET /static/js/LiveAnnouncer.CJitgdIC.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:34.947051Z"}
+{"event": "::ffff:192.168.1.13:53351 - \"GET /static/js/ProgressBar.DD0W8Jz8.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:34.957801Z"}
+{"event": "::ffff:192.168.1.13:61336 - \"GET /static/js/NumberFormatter.CHYrjPj-.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:34.960176Z"}
+{"event": "::ffff:192.168.1.13:65166 - \"GET /static/js/useNumberFormatter.CF9pVEB6.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:34.960903Z"}
+{"event": "::ffff:192.168.1.13:54588 - \"GET /static/js/FormClearHelper.Bf_L1jWh.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:34.963028Z"}
+{"event": "::ffff:192.168.1.13:55040 - \"GET /static/js/BaseButton.OzdXpw_T.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:34.963759Z"}
+{"event": "::ffff:192.168.1.13:50931 - \"GET /static/js/useTimeout.DgWF0Nme.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:34.965579Z"}
+{"event": "::ffff:192.168.1.13:54588 - \"GET /static/js/useResizeObserver.3kyCQ1g6.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:34.973956Z"}
+{"event": "::ffff:192.168.1.13:61336 - \"GET /static/js/Toolbar.BIGxuHA9.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:34.975082Z"}
+{"event": "::ffff:192.168.1.13:55040 - \"GET /static/js/Check.esm.C0_5iXfI.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:34.975748Z"}
+{"event": "::ffff:192.168.1.13:65166 - \"GET /static/js/ContentCopy.esm.BgWmYHP7.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:34.976510Z"}
+{"event": "::ffff:192.168.1.13:53351 - \"GET /static/js/index.esm.B2Ayivoz.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:34.977179Z"}
+{"event": "::ffff:192.168.1.13:50931 - \"GET /static/js/useCopyToClipboard.CV8qDB_k.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:34.984478Z"}
+{"event": "::ffff:192.168.1.13:65166 - \"GET /static/js/useRequiredContext.DBsQavvD.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:34.990293Z"}
+{"event": "::ffff:192.168.1.13:65166 - \"GET /_stcore/health HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:35.057825Z"}
+{"event": "::ffff:192.168.1.13:50931 - \"GET /_stcore/host-config HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:35.058594Z"}
+{"event": "::ffff:192.168.1.13:63948 - \"WebSocket /_stcore/stream\" [accepted]", "level": "info", "logger": "uvicorn.error", "timestamp": "2026-10-25T06:31:35.092558Z"}
+{"event": "connection open", "level": "info", "logger": "uvicorn.error", "timestamp": "2026-10-25T06:31:35.093616Z"}
+{"event": "::ffff:192.168.1.13:50931 - \"GET /favicon.png HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:35.144951Z"}
+{"event": "::ffff:192.168.1.13:65166 - \"GET /static/js/hastscript.HMW3Cnwp.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:35.193521Z"}
+{"event": "::ffff:192.168.1.13:50931 - \"GET /static/js/rehype-raw.C0zIPPaY.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:35.194057Z"}
+{"event": "::ffff:192.168.1.13:61336 - \"GET /static/js/web-namespaces.BxZ_GhEx.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:35.194581Z"}
+{"event": "function.started", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:31:36.662769Z"}
+{"duration_ms": 0.913, "event": "function.completed", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:31:36.663655Z"}
+{"event": "function.started", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:31:36.664183Z"}
+{"duration_ms": 1.392, "event": "function.completed", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:31:36.665564Z"}
+{"event": "::ffff:192.168.1.13:50931 - \"GET /static/js/Button.BNvfR8OZ.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:37.422743Z"}
+{"event": "::ffff:192.168.1.13:61336 - \"GET /static/js/unzip.BaBcYNJz.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:37.440361Z"}
+{"event": "::ffff:192.168.1.13:50931 - \"GET /static/js/FileUploader.vbu43EpS.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:37.440716Z"}
+{"event": "::ffff:192.168.1.13:65166 - \"GET /static/js/zip.DLtjLZjW.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:37.441017Z"}
+{"event": "::ffff:192.168.1.13:50931 - \"GET /static/js/utils.CoIY7z1V.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:37.499130Z"}
+{"event": "::ffff:192.168.1.13:50931 - \"GET /static/media/MaterialSymbols-Rounded.D_GK7ERd.woff2 HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:37.502610Z"}
+{"event": "::ffff:192.168.1.13:50931 - \"GET /static/js/ErrorOutline.esm.CS4C5u_b.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:37.514433Z"}
+{"event": "::ffff:192.168.1.13:61336 - \"GET /static/js/TableChart.esm.CZMxyiKe.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:37.515350Z"}
+{"event": "::ffff:192.168.1.13:50931 - \"GET /static/js/UploadFileInfo.WAP1L8Dh.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:37.520804Z"}
+{"event": "::ffff:192.168.1.13:61336 - \"GET /static/js/Cancel.esm.DeTJ68K0.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:37.521138Z"}
+{"event": "::ffff:192.168.1.13:61336 - \"GET /static/js/WidgetLabel.DZjDVnAx.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:37.527731Z"}
+{"event": "::ffff:192.168.1.13:50931 - \"GET /static/js/styled-components.JuRIuEWs.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:37.528765Z"}
+{"event": "::ffff:192.168.1.13:61336 - \"GET /static/js/WidgetLabelHelpIcon.BgW9s-G5.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:37.533708Z"}
+{"event": "::ffff:192.168.1.13:50931 - \"GET /static/js/ChatInput.DkuqVMIK.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:37.536247Z"}
+{"event": "::ffff:192.168.1.13:65166 - \"GET /static/js/useWaveformController.ClXnfk0m.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:37.536712Z"}
+{"event": "::ffff:192.168.1.13:50931 - \"GET /static/js/InputInstructions.DhFz6BY9.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:37.550349Z"}
+{"event": "::ffff:192.168.1.13:61336 - \"GET /static/js/inputUtils.CD44xxT-.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:37.561035Z"}
+{"event": "::ffff:192.168.1.13:65166 - \"GET /static/js/useTextInputAutoExpand.bb8b_LpZ.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:37.561517Z"}
+{"event": "::ffff:192.168.1.13:65166 - \"GET /static/js/record.esm.DQrSs0W3.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:37.580826Z"}
+{"event": "::ffff:192.168.1.13:61336 - \"GET /static/js/wavesurfer.esm.CICR1yXq.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:37.581237Z"}
+{"event": "Exception in callback _ProactorBasePipeTransport._call_connection_lost()\nhandle: <Handle _ProactorBasePipeTransport._call_connection_lost()>", "exception": "Traceback (most recent call last):\n  File \"C:\\Users\\mocam\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\asyncio\\events.py\", line 89, in _run\n    self._context.run(self._callback, *self._args)\n    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\mocam\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\asyncio\\proactor_events.py\", line 165, in _call_connection_lost\n    self._sock.shutdown(socket.SHUT_RDWR)\n    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\nConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host", "level": "error", "logger": "asyncio", "timestamp": "2026-10-25T06:31:38.484543Z"}
+{"event": "::ffff:192.168.1.13:50354 - \"GET /static/js/axios.BMCjfgfu.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:50.184287Z"}
+{"event": "::ffff:192.168.1.13:50354 - \"PUT /_stcore/upload_file/d9855854-fd22-4f3f-9b89-4b52249f11c7/c13784c2-d8fd-4299-8434-5735125589ec HTTP/1.1\" 204", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:31:50.242352Z"}
+{"event": "function.started", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:31:51.764121Z"}
+{"duration_ms": 2.323, "event": "function.completed", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:31:51.766437Z"}
+{"event": "function.started", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:31:51.767251Z"}
+{"duration_ms": 1.305, "event": "function.completed", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:31:51.768524Z"}
+{"event": "function.started", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:32:05.561348Z"}
+{"event": "function.started", "function": "_search_frame", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:32:05.565249Z"}
+{"event": "::ffff:192.168.1.13:63382 - \"GET /static/js/Spinner.7kXufiqR.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:32:06.074183Z"}
+{"duration_ms": 2425.752, "event": "function.completed", "function": "_search_frame", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:32:07.990967Z"}
+{"event": "function.started", "function": "_render_frame_match", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:32:07.991855Z"}
+{"event": "function.started", "function": "_safe_photo_path", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:32:07.992160Z"}
+{"duration_ms": 1.399, "event": "function.completed", "function": "_safe_photo_path", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:32:07.993562Z"}
+{"event": "::ffff:192.168.1.13:63382 - \"GET /static/js/ImageList.C74YyQWo.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:32:08.259318Z"}
+{"event": "::ffff:192.168.1.13:63481 - \"GET /static/js/withFullScreenWrapper.4cHUkpo2.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:32:08.259862Z"}
+{"event": "::ffff:192.168.1.13:63382 - \"GET /media/c48a5f00c39f335bca31c42fa125425d.png HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:32:08.277096Z"}
+{"duration_ms": 486.183, "event": "function.completed", "function": "_render_frame_match", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:32:08.478004Z"}
+{"duration_ms": 2917.069, "event": "function.completed", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:32:08.478390Z"}
+{"event": "function.started", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:32:08.479140Z"}
+{"duration_ms": 2.048, "event": "function.completed", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:32:08.481195Z"}
+{"event": "::ffff:192.168.1.13:63481 - \"GET /static/js/lib.Dd69Svmo.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:32:08.533764Z"}
+{"event": "::ffff:192.168.1.13:63382 - \"GET /static/js/remark-emoji.B0mKIVIF.js HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:32:08.534812Z"}
+{"event": "function.started", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:32:15.163659Z"}
+{"event": "function.started", "function": "_render_frame_match", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:32:15.166507Z"}
+{"event": "function.started", "function": "_safe_photo_path", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:32:15.167051Z"}
+{"duration_ms": 1.163, "event": "function.completed", "function": "_safe_photo_path", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:32:15.168183Z"}
+{"duration_ms": 463.628, "event": "function.completed", "function": "_render_frame_match", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:32:15.630097Z"}
+{"duration_ms": 467.147, "event": "function.completed", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:32:15.630776Z"}
+{"event": "function.started", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:32:15.632060Z"}
+{"duration_ms": 1.812, "event": "function.completed", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:32:15.633841Z"}
+{"event": "function.started", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:32:34.983888Z"}
+{"event": "function.started", "function": "_render_frame_match", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:32:34.986033Z"}
+{"event": "function.started", "function": "_safe_photo_path", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:32:34.986584Z"}
+{"duration_ms": 1.835, "event": "function.completed", "function": "_safe_photo_path", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:32:34.988434Z"}
+{"duration_ms": 458.755, "event": "function.completed", "function": "_render_frame_match", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:32:35.444777Z"}
+{"duration_ms": 461.569, "event": "function.completed", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:32:35.445406Z"}
+{"event": "function.started", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:32:35.446132Z"}
+{"duration_ms": 1.679, "event": "function.completed", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:32:35.447787Z"}
+{"event": "::ffff:192.168.1.13:63009 - \"GET / HTTP/1.1\" 304", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:32:42.283904Z"}
+{"event": "::ffff:192.168.1.13:63009 - \"GET /_stcore/health HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:32:42.553406Z"}
+{"event": "::ffff:192.168.1.13:52256 - \"GET /_stcore/host-config HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:32:42.554240Z"}
+{"event": "::ffff:192.168.1.13:52747 - \"WebSocket /_stcore/stream\" [accepted]", "level": "info", "logger": "uvicorn.error", "timestamp": "2026-10-25T06:32:42.610942Z"}
+{"event": "connection open", "level": "info", "logger": "uvicorn.error", "timestamp": "2026-10-25T06:32:42.611442Z"}
+{"event": "function.started", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:32:44.211236Z"}
+{"duration_ms": 1.038, "event": "function.completed", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:32:44.212241Z"}
+{"event": "function.started", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:32:44.212895Z"}
+{"duration_ms": 1.743, "event": "function.completed", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:32:44.214620Z"}
+{"event": "::ffff:192.168.1.13:60614 - \"PUT /_stcore/upload_file/29a35dbd-d166-43c1-9f3a-d0c8c860d3bf/10dadfa3-c9ec-4266-8bbc-bbdf38f7dfbd HTTP/1.1\" 204", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:32:55.518282Z"}
+{"event": "function.started", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:32:57.039473Z"}
+{"duration_ms": 2.018, "event": "function.completed", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:32:57.041483Z"}
+{"event": "function.started", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:32:57.042978Z"}
+{"duration_ms": 1.935, "event": "function.completed", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:32:57.044886Z"}
+{"event": "function.started", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:32:59.424996Z"}
+{"event": "function.started", "function": "_search_frame", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:32:59.428291Z"}
+{"duration_ms": 2437.867, "event": "function.completed", "function": "_search_frame", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:33:01.866129Z"}
+{"event": "function.started", "function": "_render_frame_match", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:33:01.867020Z"}
+{"event": "function.started", "function": "_safe_photo_path", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:33:01.867370Z"}
+{"duration_ms": 1.229, "event": "function.completed", "function": "_safe_photo_path", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:33:01.868589Z"}
+{"event": "::ffff:192.168.1.13:56866 - \"GET /media/c48a5f00c39f335bca31c42fa125425d.png HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:33:02.132871Z"}
+{"duration_ms": 454.503, "event": "function.completed", "function": "_render_frame_match", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:33:02.321501Z"}
+{"duration_ms": 2897.1, "event": "function.completed", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:33:02.322070Z"}
+{"event": "function.started", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:33:02.322729Z"}
+{"duration_ms": 1.095, "event": "function.completed", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:33:02.323794Z"}
+{"event": "::ffff:192.168.1.13:56505 - \"DELETE /_stcore/upload_file/29a35dbd-d166-43c1-9f3a-d0c8c860d3bf/10dadfa3-c9ec-4266-8bbc-bbdf38f7dfbd HTTP/1.1\" 204", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:33:16.008684Z"}
+{"event": "function.started", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:33:17.528990Z"}
+{"duration_ms": 1.519, "event": "function.completed", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:33:17.530500Z"}
+{"event": "function.started", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:33:17.531848Z"}
+{"duration_ms": 2.631, "event": "function.completed", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:33:17.534416Z"}
+{"event": "::ffff:192.168.1.13:52431 - \"PUT /_stcore/upload_file/29a35dbd-d166-43c1-9f3a-d0c8c860d3bf/3b541d70-dcfe-4511-8dec-fab2fbb9be07 HTTP/1.1\" 204", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:33:22.089105Z"}
+{"event": "function.started", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:33:23.611829Z"}
+{"duration_ms": 1.22, "event": "function.completed", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:33:23.613029Z"}
+{"event": "function.started", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:33:23.613568Z"}
+{"duration_ms": 1.728, "event": "function.completed", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:33:23.615281Z"}
+{"event": "function.started", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:33:29.206807Z"}
+{"event": "function.started", "function": "_search_frame", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:33:29.209627Z"}
+{"duration_ms": 2370.787, "event": "function.completed", "function": "_search_frame", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:33:31.580351Z"}
+{"event": "function.started", "function": "_render_frame_match", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:33:31.581532Z"}
+{"event": "function.started", "function": "_safe_photo_path", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:33:31.581960Z"}
+{"duration_ms": 1.172, "event": "function.completed", "function": "_safe_photo_path", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:33:31.583125Z"}
+{"event": "::ffff:192.168.1.13:55675 - \"GET /media/7433dbd41aa466e31303d7b89b8e4e33.png HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:33:31.789727Z"}
+{"duration_ms": 371.942, "event": "function.completed", "function": "_render_frame_match", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:33:31.953444Z"}
+{"duration_ms": 2747.203, "event": "function.completed", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:33:31.953976Z"}
+{"event": "function.started", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:33:31.954702Z"}
+{"duration_ms": 1.446, "event": "function.completed", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:33:31.956116Z"}
+{"event": "::ffff:192.168.1.13:61371 - \"DELETE /_stcore/upload_file/29a35dbd-d166-43c1-9f3a-d0c8c860d3bf/3b541d70-dcfe-4511-8dec-fab2fbb9be07 HTTP/1.1\" 204", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:33:46.372547Z"}
+{"event": "::ffff:192.168.1.13:63780 - \"PUT /_stcore/upload_file/29a35dbd-d166-43c1-9f3a-d0c8c860d3bf/6dbd1198-174b-4fd9-b8a4-df2a83535dda HTTP/1.1\" 204", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:33:46.374745Z"}
+{"event": "function.started", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:33:47.929157Z"}
+{"event": "function.started", "function": "_render_frame_match", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:33:47.930378Z"}
+{"event": "function.started", "function": "_safe_photo_path", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:33:47.930732Z"}
+{"duration_ms": 1.153, "event": "function.completed", "function": "_safe_photo_path", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:33:47.931879Z"}
+{"duration_ms": 343.172, "event": "function.completed", "function": "_render_frame_match", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:33:48.273545Z"}
+{"duration_ms": 344.762, "event": "function.completed", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:33:48.273890Z"}
+{"event": "function.started", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:33:48.274630Z"}
+{"duration_ms": 1.078, "event": "function.completed", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:33:48.275679Z"}
+{"event": "function.started", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:33:51.106226Z"}
+{"event": "function.started", "function": "_search_frame", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:33:51.108965Z"}
+{"duration_ms": 2339.652, "event": "function.completed", "function": "_search_frame", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:33:53.448417Z"}
+{"event": "function.started", "function": "_render_frame_match", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:33:53.449389Z"}
+{"event": "function.started", "function": "_safe_photo_path", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:33:53.449942Z"}
+{"duration_ms": 2.714, "event": "function.completed", "function": "_safe_photo_path", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:33:53.452675Z"}
+{"event": "::ffff:192.168.1.13:52018 - \"GET /media/be8bc3f8171d2b64d78f76a88732db39.jpg HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:33:53.477097Z"}
+{"duration_ms": 33.575, "event": "function.completed", "function": "_render_frame_match", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:33:53.482973Z"}
+{"duration_ms": 2378.338, "event": "function.completed", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:33:53.484536Z"}
+{"event": "function.started", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:33:53.487475Z"}
+{"duration_ms": 9.149, "event": "function.completed", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:33:53.496580Z"}
+{"backup_count": 5, "event": "logging.configured", "level": "info", "log_file": "C:\\Desktop\\desktop\\GP\\LLM_Section_demo\\GP_demo\\logs\\streamlit.jsonl", "log_level": "INFO", "logger": "logging_config", "rotation_bytes": 10485760, "timestamp": "2026-10-25T06:43:55.125375Z"}
+{"event": "function.started", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:43:57.011982Z"}
+{"duration_ms": 1.406, "event": "function.completed", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:43:57.013349Z"}
+{"event": "function.started", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:43:57.014118Z"}
+{"duration_ms": 1.569, "event": "function.completed", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:43:57.015652Z"}
+{"event": "::1:61220 - \"PUT /_stcore/upload_file/2a84a4d6-8bd1-4fac-9002-7e12f3c4b064/1340f415-07fe-4c25-ab66-552c1b3b41b1 HTTP/1.1\" 204", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:47:10.279023Z"}
+{"event": "function.started", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:47:11.805591Z"}
+{"duration_ms": 3.272, "event": "function.completed", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:47:11.808843Z"}
+{"event": "function.started", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:47:11.809668Z"}
+{"duration_ms": 1.14, "event": "function.completed", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:47:11.810785Z"}
+{"event": "function.started", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:47:14.206443Z"}
+{"event": "function.started", "function": "_search_frame", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:47:14.209150Z"}
+{"duration_ms": 33127.144, "event": "function.completed", "function": "_search_frame", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:47:47.336284Z"}
+{"event": "function.started", "function": "_render_frame_match", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:47:47.337328Z"}
+{"event": "function.started", "function": "_safe_photo_path", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:47:47.338037Z"}
+{"duration_ms": 1.472, "event": "function.completed", "function": "_safe_photo_path", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:47:47.339464Z"}
+{"duration_ms": 377.534, "event": "function.completed", "function": "_render_frame_match", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:47:47.714839Z"}
+{"duration_ms": 33508.827, "event": "function.completed", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:47:47.715250Z"}
+{"event": "function.started", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:47:47.715895Z"}
+{"duration_ms": 1.714, "event": "function.completed", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-25T06:47:47.717590Z"}
+{"event": "::1:65044 - \"GET /media/bdb03931924828db49faf11658531e9f.jpg HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:47:48.667274Z"}
+{"event": "::1:63554 - \"GET /media/415a8eee29476f5d5bff13c56366803a.jpg HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-25T06:47:48.668202Z"}
+{"backup_count": 5, "event": "logging.configured", "level": "info", "log_file": "C:\\Desktop\\desktop\\GP\\LLM_Section_demo\\GP_demo\\logs\\streamlit.jsonl", "log_level": "INFO", "logger": "logging_config", "rotation_bytes": 10485760, "timestamp": "2026-10-26T11:08:58.192624Z"}
+{"event": "function.started", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:09:00.153854Z"}
+{"duration_ms": 1.212, "event": "function.completed", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:09:00.155033Z"}
+{"event": "function.started", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:09:00.155752Z"}
+{"duration_ms": 1.136, "event": "function.completed", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:09:00.156865Z"}
+{"event": "function.started", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:20:25.227177Z"}
+{"duration_ms": 2.211, "event": "function.completed", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:20:25.229349Z"}
+{"event": "function.started", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:20:25.239794Z"}
+{"duration_ms": 3.382, "event": "function.completed", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:20:25.243127Z"}
+{"event": "chat.prompt.submitted", "level": "info", "logger": "__main__", "prompt_length": 37, "timestamp": "2026-10-26T11:20:25.244158Z"}
+{"event": "function.started", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:20:29.434073Z"}
+{"event": "function.started", "function": "_escape_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:20:29.435820Z"}
+{"duration_ms": 0.679, "event": "function.completed", "function": "_escape_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:20:29.436492Z"}
+{"duration_ms": 3.644, "event": "function.completed", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:20:29.437694Z"}
+{"event": "function.started", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:20:32.488313Z"}
+{"event": "function.started", "function": "_escape_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:20:32.489894Z"}
+{"duration_ms": 0.783, "event": "function.completed", "function": "_escape_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:20:32.490724Z"}
+{"duration_ms": 3.422, "event": "function.completed", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:20:32.491712Z"}
+{"event": "function.started", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:20:35.546809Z"}
+{"event": "function.started", "function": "_escape_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:20:35.548188Z"}
+{"duration_ms": 0.351, "event": "function.completed", "function": "_escape_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:20:35.548538Z"}
+{"duration_ms": 2.478, "event": "function.completed", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:20:35.549258Z"}
+{"event": "function.started", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:20:38.586456Z"}
+{"event": "function.started", "function": "_escape_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:20:38.587927Z"}
+{"duration_ms": 0.567, "event": "function.completed", "function": "_escape_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:20:38.588478Z"}
+{"duration_ms": 2.593, "event": "function.completed", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:20:38.589066Z"}
+{"event": "function.started", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:20:41.630549Z"}
+{"event": "function.started", "function": "_escape_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:20:41.631820Z"}
+{"duration_ms": 0.54, "event": "function.completed", "function": "_escape_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:20:41.632334Z"}
+{"event": "function.started", "function": "_escape_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:20:41.632875Z"}
+{"duration_ms": 0.276, "event": "function.completed", "function": "_escape_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:20:41.633144Z"}
+{"duration_ms": 3.245, "event": "function.completed", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:20:41.633762Z"}
+{"event": "function.started", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:20:43.193514Z"}
+{"duration_ms": 1.296, "event": "function.completed", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:20:43.194794Z"}
+{"event": "function.started", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:20:43.198256Z"}
+{"event": "function.started", "function": "_escape_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:20:43.199393Z"}
+{"duration_ms": 0.447, "event": "function.completed", "function": "_escape_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:20:43.199813Z"}
+{"event": "function.started", "function": "_escape_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:20:43.200190Z"}
+{"duration_ms": 0.272, "event": "function.completed", "function": "_escape_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:20:43.200427Z"}
+{"duration_ms": 2.989, "event": "function.completed", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:20:43.201215Z"}
+{"event": "function.started", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:21:38.252435Z"}
+{"duration_ms": 0.956, "event": "function.completed", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:21:38.253369Z"}
+{"event": "function.started", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:21:38.255473Z"}
+{"event": "function.started", "function": "_escape_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:21:38.256683Z"}
+{"duration_ms": 0.251, "event": "function.completed", "function": "_escape_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:21:38.256952Z"}
+{"event": "function.started", "function": "_escape_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:21:38.257241Z"}
+{"duration_ms": 0.408, "event": "function.completed", "function": "_escape_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:21:38.257632Z"}
+{"duration_ms": 3.076, "event": "function.completed", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:21:38.258512Z"}
+{"event": "chat.prompt.submitted", "level": "info", "logger": "__main__", "prompt_length": 66, "timestamp": "2026-10-26T11:21:38.259656Z"}
+{"event": "function.started", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:21:42.496817Z"}
+{"event": "function.started", "function": "_escape_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:21:42.499306Z"}
+{"duration_ms": 1.246, "event": "function.completed", "function": "_escape_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:21:42.500538Z"}
+{"duration_ms": 5.057, "event": "function.completed", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:21:42.501841Z"}
+{"event": "function.started", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:21:45.556455Z"}
+{"event": "function.started", "function": "_escape_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:21:45.558148Z"}
+{"duration_ms": 0.524, "event": "function.completed", "function": "_escape_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:21:45.558648Z"}
+{"duration_ms": 3.229, "event": "function.completed", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:21:45.559667Z"}
+{"event": "function.started", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:21:48.617322Z"}
+{"event": "function.started", "function": "_escape_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:21:48.618659Z"}
+{"duration_ms": 0.308, "event": "function.completed", "function": "_escape_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:21:48.618956Z"}
+{"duration_ms": 2.829, "event": "function.completed", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:21:48.620107Z"}
+{"event": "function.started", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:21:51.688177Z"}
+{"event": "function.started", "function": "_escape_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:21:51.691160Z"}
+{"duration_ms": 0.794, "event": "function.completed", "function": "_escape_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:21:51.691942Z"}
+{"duration_ms": 4.542, "event": "function.completed", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:21:51.692698Z"}
+{"event": "function.started", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:21:54.743802Z"}
+{"event": "function.started", "function": "_escape_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:21:54.745393Z"}
+{"duration_ms": 0.556, "event": "function.completed", "function": "_escape_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:21:54.745939Z"}
+{"event": "function.started", "function": "_escape_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:21:54.746564Z"}
+{"duration_ms": 0.598, "event": "function.completed", "function": "_escape_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:21:54.747154Z"}
+{"duration_ms": 4.571, "event": "function.completed", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:21:54.748350Z"}
+{"event": "function.started", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:21:56.300535Z"}
+{"duration_ms": 1.07, "event": "function.completed", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:21:56.301581Z"}
+{"event": "function.started", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:21:56.304721Z"}
+{"event": "function.started", "function": "_escape_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:21:56.305954Z"}
+{"duration_ms": 0.539, "event": "function.completed", "function": "_escape_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:21:56.306469Z"}
+{"event": "function.started", "function": "_escape_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:21:56.306805Z"}
+{"duration_ms": 0.613, "event": "function.completed", "function": "_escape_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:21:56.307410Z"}
+{"duration_ms": 4.428, "event": "function.completed", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:21:56.309123Z"}
+{"event": "::1:50389 - \"GET / HTTP/1.1\" 304", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-26T11:22:12.177670Z"}
+{"event": "Exception in callback _ProactorBasePipeTransport._call_connection_lost()\nhandle: <Handle _ProactorBasePipeTransport._call_connection_lost()>", "exception": "Traceback (most recent call last):\n  File \"C:\\Users\\mocam\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\asyncio\\events.py\", line 89, in _run\n    self._context.run(self._callback, *self._args)\n    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\mocam\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\asyncio\\proactor_events.py\", line 165, in _call_connection_lost\n    self._sock.shutdown(socket.SHUT_RDWR)\n    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\nConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host", "level": "error", "logger": "asyncio", "timestamp": "2026-10-26T11:22:12.189558Z"}
+{"event": "::1:50389 - \"GET /_stcore/health HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-26T11:22:12.246748Z"}
+{"event": "::1:64397 - \"GET /_stcore/host-config HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-26T11:22:12.247613Z"}
+{"event": "::1:53626 - \"WebSocket /_stcore/stream\" [accepted]", "level": "info", "logger": "uvicorn.error", "timestamp": "2026-10-26T11:22:12.265279Z"}
+{"event": "connection open", "level": "info", "logger": "uvicorn.error", "timestamp": "2026-10-26T11:22:12.265690Z"}
+{"event": "function.started", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:22:13.839539Z"}
+{"duration_ms": 0.964, "event": "function.completed", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:22:13.840480Z"}
+{"event": "function.started", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:22:13.841309Z"}
+{"duration_ms": 2.142, "event": "function.completed", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:22:13.843452Z"}
+{"event": "::1:57628 - \"PUT /_stcore/upload_file/90cac633-ac56-4f1d-81cf-7ee39f9dfd83/e5e02b90-19f7-4407-afb3-2e5fe73f250d HTTP/1.1\" 204", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-26T11:22:50.199293Z"}
+{"event": "function.started", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:22:51.729860Z"}
+{"duration_ms": 4.766, "event": "function.completed", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:22:51.734600Z"}
+{"event": "function.started", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:22:51.735206Z"}
+{"duration_ms": 1.348, "event": "function.completed", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:22:51.736541Z"}
+{"event": "function.started", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:23:04.800499Z"}
+{"event": "function.started", "function": "_search_frame", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:23:04.803307Z"}
+{"duration_ms": 47175.256, "event": "function.completed", "function": "_search_frame", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:23:51.978553Z"}
+{"event": "function.started", "function": "_render_frame_match", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:23:51.979538Z"}
+{"event": "function.started", "function": "_safe_photo_path", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:23:51.979979Z"}
+{"duration_ms": 1.481, "event": "function.completed", "function": "_safe_photo_path", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:23:51.981432Z"}
+{"duration_ms": 1250.436, "event": "function.completed", "function": "_render_frame_match", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:23:53.229955Z"}
+{"duration_ms": 48429.988, "event": "function.completed", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:23:53.230465Z"}
+{"event": "function.started", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:23:53.231464Z"}
+{"duration_ms": 2.568, "event": "function.completed", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:23:53.233996Z"}
+{"event": "::1:58521 - \"GET /media/bdb03931924828db49faf11658531e9f.jpg HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-26T11:23:54.261807Z"}
+{"event": "::1:58521 - \"GET /media/415a8eee29476f5d5bff13c56366803a.jpg HTTP/1.1\" 200", "level": "info", "logger": "uvicorn.access", "timestamp": "2026-10-26T11:23:54.276228Z"}
+{"event": "function.started", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:28:20.997753Z"}
+{"event": "function.started", "function": "_render_frame_match", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:28:21.002176Z"}
+{"event": "function.started", "function": "_safe_photo_path", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:28:21.002632Z"}
+{"duration_ms": 3.392, "event": "function.completed", "function": "_safe_photo_path", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:28:21.006054Z"}
+{"duration_ms": 105.394, "event": "function.completed", "function": "_render_frame_match", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:28:21.107768Z"}
+{"duration_ms": 111.687, "event": "function.completed", "function": "_render_frame_search", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:28:21.109445Z"}
+{"event": "function.started", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:28:21.110670Z"}
+{"duration_ms": 1.336, "event": "function.completed", "function": "_render_scratchpad", "level": "info", "logger": "__main__", "timestamp": "2026-10-26T11:28:21.111962Z"}

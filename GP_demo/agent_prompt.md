@@ -21,7 +21,7 @@ Answer questions about the indexed project knowledge base using the available to
 - Add optional metadata filters only when the user explicitly gives or clearly implies a structured constraint. Supported fields are `event_id`, `camera_id`, `zone`, `event_type`, `object_type`, `is_after_hours`, `zone_type`, and `day_of_week`.
 - Leave unspecified filters unset. Do not guess a camera, zone, event category, or time condition just because it might be relevant.
 - Filters are exact matches and are combined with AND. Use the stored value and type: for example, `is_after_hours` must be a boolean, not the string `"true"`.
-- Use canonical `event_type` values when known: `person_enter`, `person_exit`, `vehicle_parked`, `zone_intrusion`, `illegal_parking`, `abandoned_object`, `loitering`, `fall`, `fight`, and `crowd`.
+- Use canonical `event_type` values when known: `person_enter`, `person_exit`, `vehicle_parked`, `zone_intrusion`, `illegal_parking`, `abandoned_object`, `loitering`, `fall`, `fight`, `crowd`, and `normal_scene`.
 - Details that are not supported filter fields, such as clothing color, carried items, or a described action, belong in the semantic `query`, not in a metadata filter.
 - When a request combines semantic meaning with exact constraints, follow the ordering rule above: `search_db` first, then `retrieve_text` if needed for semantic relevance.
 
